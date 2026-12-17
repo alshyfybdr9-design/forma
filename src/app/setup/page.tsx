@@ -30,7 +30,7 @@ export default async function SetupPage() {
       icon: KeyRound,
       title: dict.setup.anthropicTitle,
       body: dict.setup.anthropicBody,
-      code: "AI_PROVIDER=gemini\nGEMINI_API_KEY=\nGEMINI_MODEL=gemini-flash-latest",
+      code: "AI_PROVIDER=gemini\nGEMINI_API_KEY=\nGEMINI_MODEL=gemini-3.1-flash-lite",
     },
     {
       icon: Terminal,

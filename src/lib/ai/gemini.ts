@@ -16,6 +16,7 @@ import {
 const MAX_CONTEXT_CHARS = 240_000;
 const MAX_TOKENS = 32_000;
 const TIMEOUT_MS = 10 * 60 * 1000;
+const FALLBACK_MODELS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest"] as const;
 
 const dispatcher = new Agent({
   headersTimeout: 10 * 60 * 1000,
@@ -172,6 +173,10 @@ export class GeminiProvider implements AIProvider {
     this.model = config.model;
   }
 
+  private get models(): string[] {
+    return [this.model, ...FALLBACK_MODELS.filter((model) => model !== this.model)];
+  }
+
   private async run(
     system: string,
     contents: GeminiContent[],
@@ -185,59 +190,62 @@ export class GeminiProvider implements AIProvider {
     signal?.addEventListener("abort", onAbort, { once: true });
 
     try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": this.apiKey,
+      const payload = JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        tools: [
+          {
+            functionDeclarations: [
+              {
+                name: tool.name,
+                description: tool.description,
+                parameters: sanitizeSchema(tool.input_schema),
+              },
+            ],
+          },
+        ],
+        toolConfig: {
+          functionCallingConfig: {
+            mode: "ANY",
+            allowedFunctionNames: [name],
+          },
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents,
-          tools: [
-            {
-              functionDeclarations: [
-                {
-                  name: tool.name,
-                  description: tool.description,
-                  parameters: sanitizeSchema(tool.input_schema),
-                },
-              ],
-            },
-          ],
-          toolConfig: {
-            functionCallingConfig: {
-              mode: "ANY",
-              allowedFunctionNames: [name],
-            },
-          },
-          generationConfig: {
-            maxOutputTokens: MAX_TOKENS,
-            temperature: 0.7,
-          },
-        }),
-        signal: controller.signal,
-        // @ts-expect-error Node/undici dispatcher is not in DOM fetch types.
-        dispatcher,
+        generationConfig: {
+          maxOutputTokens: MAX_TOKENS,
+          temperature: 0.7,
+        },
       });
 
-      const raw = (await response.json().catch(() => null)) as GeminiResponse | null;
-      if (!response.ok) {
+      let lastError: AppError | null = null;
+      for (const model of this.models) {
+        if (signal?.aborted) break;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": this.apiKey,
+          },
+          body: payload,
+          signal: controller.signal,
+          // @ts-expect-error Node/undici dispatcher is not in DOM fetch types.
+          dispatcher,
+        });
+
+        const raw = (await response.json().catch(() => null)) as GeminiResponse | null;
+        if (response.ok && raw) return raw;
+
         const message = raw?.error?.message ?? `Gemini request failed (${response.status}).`;
-        console.error("[forma] gemini error", response.status, message);
-        throw new AppError(
+        console.error("[forma] gemini error", { model, status: response.status, message });
+        lastError = new AppError(
           "AI_FAILED",
-          response.status === 429
+          response.status === 429 || response.status === 503
             ? "The AI provider is busy right now. Wait a moment and try again."
             : "The AI request could not be completed. Please try again.",
           response.status === 429 ? 429 : 502,
         );
       }
-      if (!raw) {
-        throw new AppError("AI_FAILED", "The AI request could not be completed. Please try again.", 502);
-      }
-      return raw;
+      throw lastError ?? new AppError("AI_FAILED", "The AI request could not be completed. Please try again.", 502);
     } catch (error) {
       if (signal?.aborted || (error instanceof DOMException && error.name === "AbortError")) {
         // Distinguish user abort from our timeout: user signal takes precedence.

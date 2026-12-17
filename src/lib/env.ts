@@ -69,7 +69,7 @@ export function getGeminiConfig(): { apiKey: string; model: string } | null {
   if (!apiKey) return null;
   return {
     apiKey,
-    model: clean(process.env.GEMINI_MODEL) || "gemini-flash-latest",
+    model: clean(process.env.GEMINI_MODEL) || "gemini-3.1-flash-lite",
   };
 }
 
@@ -119,7 +119,7 @@ export function getConfigurationStatus(): ConfigurationStatus {
   const geminiKey = Boolean(clean(process.env.GEMINI_API_KEY));
   const model =
     provider === "gemini"
-      ? clean(process.env.GEMINI_MODEL) || "gemini-flash-latest"
+      ? clean(process.env.GEMINI_MODEL) || "gemini-3.1-flash-lite"
       : clean(process.env.ANTHROPIC_MODEL) || "claude-sonnet-4-5";
   return {
     supabaseUrl: Boolean(clean(process.env.NEXT_PUBLIC_SUPABASE_URL)),

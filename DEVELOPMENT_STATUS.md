@@ -315,7 +315,7 @@ No credentials were invented, no paid services were created, and nothing was dep
 
 - **Redesign My Website**: added a new dashboard flow (New Website -> Redesign a URL). Server validates URL, blocks localhost/private/internal/metadata targets, resolves DNS to prevent SSRF, follows limited redirects, and fetches HTML only (no script execution). FORMA extracts structure/content/style signals, shows an analysis report (strengths, weaknesses, improvements, SEO/UX notes, proposed direction), then creates a redesign project and generates an original static redesign in the existing preview/chat workflow. Rate-limited and auth-protected.
 - **Screenshot to Website**: added a new dashboard flow (New Website -> Screenshot to website). User uploads 1-4 screenshots (PNG/JPG/WebP, size-limited), chooses reproduce closely / inspired original / improve design, adds notes. Images are passed to Gemini as multimodal input for generation; result opens in the existing workspace for conversational edits and preview.
-- **AI provider**: Gemini (`gemini-flash-latest` default) is the active provider; Anthropic remains supported by config. Gemini schema sanitization and long-request timeout are applied.
+- **AI provider**: Gemini (`gemini-3.1-flash-lite` default) is the active provider; Anthropic remains supported by config. Gemini schema sanitization, long-request timeout, and fallback model retries are applied so a busy/unavailable configured model does not block generation.
 - **Pricing**: product set to free in app config (zero credit cost, no plan limits in code). Supabase live DB must also run the free-plan SQL if it was initialized with old limits.
 - **Verification (2026-12-14)**: typecheck pass, lint pass, tests 46/46 pass.
 
