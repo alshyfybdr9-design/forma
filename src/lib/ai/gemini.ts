@@ -174,7 +174,8 @@ export class GeminiProvider implements AIProvider {
   }
 
   private get models(): string[] {
-    return [this.model, ...FALLBACK_MODELS.filter((model) => model !== this.model)];
+    const preferred = this.model === "gemini-flash-latest" ? FALLBACK_MODELS[0] : this.model;
+    return [preferred, ...FALLBACK_MODELS.filter((model) => model !== preferred)];
   }
 
   private async run(
