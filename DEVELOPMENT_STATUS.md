@@ -1,0 +1,339 @@
+﻿# FORMA â€” Development Status
+
+**Last updated:** 2026-12-14
+**App root:** `forma/`
+**Stage:** Feature-complete implementation + redesign/screenshot features added; verified locally; external activation pending credentials.
+
+---
+
+## 1. Executive summary
+
+FORMA is implemented end-to-end: premium Arabic-first marketing site, Supabase authentication, dashboard, project management, conversational AI generation/editing, version restore, ZIP export, credit metering, rate limiting, isolated preview, and built-in public publishing.
+
+The codebase currently passes:
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | âœ… Pass |
+| `npm run lint` | âœ… Pass, 0 errors / 0 warnings |
+| `npm test` | âœ… 47 tests / 5 files pass |
+| `npm run build` | âœ… Pass (Next.js 16.5.1, Turbopack) |
+| Browser smoke test | âœ… Landing, setup, auth, locale switch, redirects, 404s |
+
+The only thing preventing a real end-to-end run is **configuration**: no Supabase project and no Anthropic API key exist in this environment. Nothing was faked or stubbed in the product code. Activation steps are in Â§8.
+
+---
+
+## 2. Completed work by area
+
+### 2.1 Foundation and design system
+
+- Next.js 16 App Router, React 19, TypeScript strict, Tailwind CSS v4.
+- Warm off-white canvas, near-black ink, lime accent; IBM Plex Sans Arabic + Instrument Serif.
+- Full RTL/LTR layout using logical properties.
+- UI primitives: button, input, textarea, label, card, badge, dialog, dropdown, tabs, tooltip, separator, skeleton.
+- Cookie-based locale (`forma-locale`) with a server action; full `ar`/`en` dictionaries kept type-compatible.
+- Landing page: header, hero composer, templates, how-it-works, principles, pricing, FAQ, footer, mobile nav.
+- Template gallery shows eight real previews cropped from the supplied Arabic website-design collages (`public/templates/*.webp`) through `next/image`, matching the eight template names in both dictionaries.
+- Hero and auth screens keep the decorative CSS mini-mocks (`SiteMock`, restaurant/portfolio/shop/company only) because they illustrate the product, not templates.
+
+### 2.2 Authentication
+
+- Server actions for sign-in, sign-up, forgot password, password reset, sign-out.
+- Supabase SSR client with cookie refresh in `src/proxy.ts`.
+- Auth callback route exchanges the code and redirects safely.
+- Protected `/dashboard` routes redirect unauthenticated users.
+- Profile bootstrap on first login (`ensureProfile`), with a service-role fallback when available.
+- Friendly â€œneeds setupâ€ state when Supabase is absent.
+- **Fixed during verification:** `src/lib/auth/actions.ts` exported a non-function (`initialAuthState`) from a `"use server"` module, which caused every auth submission to fail with `Invalid use server value`. The state type/constant now live in `src/lib/auth/state.ts`.
+
+### 2.3 Database and security
+
+Migration: `supabase/migrations/0001_init.sql` (idempotent).
+
+- Tables: plans, profiles, projects, project_files, project_versions, conversations, messages, usage_transactions, project_publications, rate_limits.
+- RLS on every user-owned table; server-only tables have no client policies.
+- Atomic Postgres functions:
+  - `spend_credits` â€” balance check + transaction in one call.
+  - `admin_grant_credits` â€” service-role refunds/grants.
+  - `commit_project_files` â€” atomic file upsert/delete + version snapshot.
+  - `duplicate_project`, `ensure_credit_period`, `check_rate_limit`, `enforce_project_limit`.
+  - `handle_new_user` profile bootstrap.
+- Server-derived user IDs only; no trust in request-body user IDs.
+- Rate limits: 10 project creates / 10 min, 20 chat calls / 5 min, 20 publishes / 10 min.
+
+### 2.4 AI generation and editing
+
+- Provider abstraction with Anthropic implementation using forced tool use.
+- Tools: `create_website` (full file set) and `apply_changes` (surgical upserts/deletes).
+- Zod validation of provider output + site-wide file validation.
+- Prompt/context includes current files and recent messages; edits only return necessary files.
+- Operation flow:
+  - detect generate vs edit
+  - acquire project lock (stale lock recovery)
+  - enforce rate limit
+  - spend credits atomically
+  - stream `status` events (`planning`, `writing`, `saving`)
+  - validate and commit
+  - persist assistant summary
+  - emit `done` with summary, version, balance, file count
+  - refund credits and emit `error` details on failure
+- Client supports stop/abort, optimistic messages, refund messaging, and auto-start of the first build.
+- Generation = 25 credits; edit = 5.
+
+### 2.5 Files, preview, and publishing
+
+- Path normalization rejects traversal, absolute paths, Windows separators, hidden files, unsupported extensions, overlong paths.
+- Limits: 60 files, 512 KB/file, 8 MB total.
+- Edit merge validates the final site, refuses no-op edits, and prevents deleting `index.html`.
+- Preview builder (`src/lib/preview/build.ts`):
+  - inlines local CSS/JS and `@import`, inlines SVG assets
+  - resolves root/relative asset paths
+  - strips `<base>`, meta refresh, and CSP meta tags
+  - rewrites internal links for preview messages or public URLs
+  - hardens external links, removes `javascript:` hrefs
+  - makes forms visual-only in preview and injects the bridge script
+  - provides page list, entry resolution, and content types
+- Preview iframe uses `srcDoc` with a sandbox that omits `allow-same-origin`.
+- Public publishing:
+  - `/s/[slug]` and `/s/[slug]/[...path]` routes
+  - snapshot-based, so live content is stable until republished
+  - CSP sandbox + `frame-ancestors 'none'`
+  - slug validation aligned with the database constraint
+  - unpublish keeps files/versions
+- Custom domains and external deploy providers are explicitly **not configured**; the UI says so.
+
+### 2.6 Dashboard and workspace
+
+- Dashboard: welcome hero, credits/usage, transaction list, plan-limit warning, project grid.
+- Project cards: deterministic abstract previews, rename, duplicate, typed-confirmation delete.
+- New project: prompt, name, examples, credit cost, plan limit, AI-config warning, redirect to auto-start.
+- Workspace:
+  - streaming chat with progress and stop
+  - preview panel with page selector, desktop/tablet/mobile widths, refresh, fullscreen, live link
+  - publish dialog with slug, publish/republish/unpublish, copy link, custom-domain unavailable state
+  - versions dialog with inline restore confirmation
+  - project settings dialog
+  - ZIP export, mobile chat/preview tabs, credits/cost display
+- Settings: profile name, password, language, current plan, plan comparison, transaction history; billing disabled and clearly labeled.
+
+### 2.7 Setup and documentation
+
+- `/setup` readiness page and `/api/setup/status`.
+- Env checklist shows present/missing without exposing keys.
+- Database check reads one row from `plans`.
+- `README.md` and this status file document setup, activation, security, and limitations.
+
+---
+
+## 3. Verification details
+
+### 3.1 Automated checks
+
+```text
+npm run typecheck  â†’ pass (tsc --noEmit)
+npm run lint       â†’ pass (eslint ., 0 problems)
+npm test           â†’ 5 files, 47 tests passed
+npm run build      â†’ pass
+```
+
+Production build routes:
+
+```text
+/                              /
+/api/account                   /api/projects
+/api/projects/[id]             /api/projects/[id]/chat
+/api/projects/[id]/duplicate   /api/projects/[id]/export
+/api/projects/[id]/preview     /api/projects/[id]/publish
+/api/projects/[id]/versions/[versionId]/restore
+/api/setup/status              /auth/callback
+/dashboard                     /dashboard/new
+/dashboard/projects/[id]       /dashboard/settings
+/forgot-password               /login
+/reset-password                /s/[slug]
+/s/[slug]/[...path]            /setup
+/signup
+```
+
+### 3.2 Test coverage
+
+`tests/files.test.ts`
+- path acceptance/rejection (traversal, absolute, Windows, hidden, extension, length)
+- index requirement, file-count limit, duplicate handling, binary/oversize rejection
+- edit merge: only changed files, no-op rejection, index protection, delete dedupe
+- snapshot parsing
+
+`tests/preview.test.ts`
+- asset resolution (relative/root/query/fragment/external/traversal)
+- CSS/JS/SVG inlining, external asset preservation
+- head hardening (base, refresh, CSP), viewport/charset injection
+- preview link messages, external link hardening, form bridge
+- public link rewriting, fallbacks, page ordering, entry/content-type helpers
+
+`tests/plans.test.ts`
+- TS plan config parity with the SQL seed (price, credits, projects)
+- expected product values, self-serve flags, fallback plan, credit costs
+
+`tests/zip.test.ts`
+- archive contents, file contents, README, empty archive
+
+`tests/slug.test.ts`
+- slugify, Arabic/short fallback, length limits
+- DB pattern validity
+- input normalization and client slug parity
+
+### 3.3 Manual browser checks
+
+Verified on the local dev server (port 3001 because 3000 was occupied):
+
+- Landing page renders Arabic RTL, correct fonts, full content, no console errors.
+- `/setup` reports missing env and database `unchecked`; no secrets exposed.
+- `/login` and `/signup` render the setup banner and forms.
+- Submitting login without credentials returns the localized setup error in an alert (no crash).
+- Language toggle sets `forma-locale=en`, flips `lang`/`dir` to `en`/`ltr`, and updates copy.
+- Template gallery: eight cards render in a 4:3 grid (405Ã—393 at 1280px, 444Ã—333 at 1440px) with the correct Arabic names in order (ØªØ§ÙÙˆÙ„Ø§ØŒ Ø±ÙŠØ³ØªØ±ÙŠØªÙˆØŒ Ø¨Ø¯Ø±ØŒ Ø¯Ø§Ø±ÙƒØŒ ÙÙˆØºØŒ Ù†ÙˆÙØ§+ØŒ Ø°Ø§ Ø¬ÙˆØ±Ù†Ø§Ù„ØŒ Ù†Ø¨Ø¶) and no horizontal overflow.
+- All eight `public/templates/*.webp` crops were decoded in the browser through their exact `/_next/image` URLs and returned real intrinsic sizes (e.g. tavola 486Ã—415, pulse 481Ã—278), confirming the collage pixelsâ€”not CSS recreationsâ€”are what the cards display.
+- Every template image URL and its optimizer variant returns HTTP 200 (`image/webp` for the source files, `image/jpeg` from `/_next/image`).
+- The restaurant mini-mock used in the hero and auth sidebar is rebranded from â€œAuroraâ€ to â€œØªØ§ÙÙˆÙ„Ø§ / Tavolaâ€ (browser chrome shows `forma.site / tavola`), so the hero example matches the restaurant template card. No â€œAuroraâ€ strings remain.
+- `/dashboard` redirects to `/login` when unauthenticated.
+- `/api/setup/status` returns non-secret JSON.
+- Unknown public slug `/s/abc` returns 404.
+- Added `data-scroll-behavior="smooth"` to `<html>` to silence Nextâ€™s smooth-scroll warning.
+
+**Not manually testable without credentials:** dashboard with data, workspace chat/preview, real generation/edit, ZIP from a project, publish/unpublish, version restore, account updates, RLS isolation.
+
+---
+
+## 4. Important implementation decisions
+
+- **Database is the plan authority.** `src/lib/plans.ts` mirrors prices/credits/limits for UI and tests; the migration seeds the enforcement data.
+- **No fake billing.** Pro/Business CTAs are contact-based or disabled. There is no checkout integration.
+- **No fake AI.** Without `ANTHROPIC_API_KEY`, the UI explains generation is unavailable; it never returns canned sites.
+- **No fake auth.** Without Supabase, auth actions return a setup error instead of creating local sessions.
+- **No fake publishing.** The built-in `/s/<slug>` publisher is real; custom domains/external deploy are labeled unavailable.
+- **Static-site model.** Generated projects are HTML/CSS/JS/text files. This keeps preview, export, and publishing deterministic and safe.
+- **SSE emits status, not raw tokens.** This avoids leaking partial provider output and keeps the UI stable.
+- **Snapshots over mutable live files.** Publishing points at a version; live sites do not change until republished.
+- **Real template previews, not recreations.** Gallery cards use the supplied collage artwork cropped per panel (`public/templates/*.webp`) instead of rebuilding each design in CSS; `SiteMock` is now limited to the four decorative hero/auth mini-mocks.
+- **Server actions vs `"use server"` constraints.** Types/constants must live outside action modules (this caused and fixed the auth bug above).
+
+---
+
+## 5. Known limitations
+
+1. **No live external validation yet.** Supabase, Anthropic, and the full authenticated flow are untested end-to-end.
+2. **No billing/checkout.** Plans are display/enforcement only; upgrades are manual/contact.
+3. **No custom domains.** Only `${APP_URL}/s/<slug>`.
+4. **No external deploy provider.** Vercel/Netlify deployment is via ZIP/manual; token env vars are reserved but unused.
+5. **Static sites only.** No server-side forms, databases, or dynamic APIs in generated sites. Forms are visual-only in preview.
+6. **Assets are text-based.** Only SVG images are supported; no PNG/JPEG/WebP upload pipeline.
+7. **No collaborative editing.** One owner per project; no real-time multi-user presence.
+8. **No email templates.** Supabase default emails are used.
+9. **No automated E2E suite.** Unit tests + build + manual smoke tests only.
+10. **Arabic slug fallback.** Arabic-only project names get a random `site-xxxxxxxx` slug unless the owner edits it.
+
+---
+
+## 6. Security posture
+
+- Service-role and Anthropic keys are server-only; no client import path.
+- RLS on all user tables; server-only tables hidden from clients.
+- User identity derived from the Supabase session, never the request body.
+- Atomic credit spending prevents race-based overspending.
+- Refunds use the service role and are recorded as transactions.
+- File paths and extensions are allow-listed before storage.
+- Preview/public content is sandboxed without same-origin access.
+- External links hardened; `javascript:` URLs removed.
+- Public pages use CSP `sandbox` + `frame-ancestors 'none'`.
+- API errors are sanitized; unexpected errors are logged server-side only.
+
+Remaining hardening ideas (not required for activation):
+
+- Add a nonce-based CSP for the main app shell.
+- Add CSRF/origin checks on mutating API routes (currently same-origin cookies + JSON + Supabase auth).
+- Add audit logging for publish/unpublish and plan changes.
+- Add per-user IP limits in addition to per-user limits.
+
+---
+
+## 7. Repository state
+
+- App root: `C:\Users\badr\Documents\Default Project\forma`
+- Not a git repository; no commits were made.
+- `node_modules` installed (487 packages at last install).
+- `AGENTS.md` is generated by `next dev`; it is not product documentation.
+- No credentials, `.env.local`, or secrets exist in the workspace.
+
+---
+
+## 8. Activation checklist (remaining work)
+
+Do these when credentials are available. No code changes should be needed for steps 1â€“7.
+
+1. **Create a Supabase project.**
+2. **Run** `supabase/migrations/0001_init.sql` in the SQL Editor.
+3. **Fill `.env.local`:**
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://<ref>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+   SUPABASE_SERVICE_ROLE_KEY=<service role key>
+   ANTHROPIC_API_KEY=<anthropic key>
+   ANTHROPIC_MODEL=claude-sonnet-4-5
+   APP_URL=http://localhost:3000
+   ```
+4. **Configure Supabase Auth URLs:**
+   - Site URL: `http://localhost:3000`
+   - Redirect: `http://localhost:3000/auth/callback`
+5. **Optionally disable email confirmation** for immediate local signup.
+6. **Restart** `npm run dev` and open `/setup`; confirm env + database are ready.
+7. **Run the end-to-end smoke test:**
+   - sign up â†’ dashboard
+   - create a project â†’ auto-generation â†’ preview
+   - send an edit â†’ only affected files change
+   - export ZIP and inspect `index.html`
+   - restore a prior version
+   - publish â†’ open `/s/<slug>` â†’ unpublish
+   - rename/duplicate/delete a project
+   - check credits and transaction history
+8. **Only if requested/authorized:** deploy to Vercel with production env, update `APP_URL`, add the production callback URL, and re-run the smoke test.
+
+No credentials were invented, no paid services were created, and nothing was deployed publicly.
+
+---
+
+## 9. Suggested next steps after activation
+
+1. Add Playwright E2E coverage for auth, generation (mocked provider), publish, and export.
+2. Add a real billing provider (Stripe/Paddle) with webhook-driven plan changes; keep the DB as authority.
+3. Add custom-domain verification and TLS provisioning.
+4. Add raster image uploads and an asset pipeline.
+5. Add an external deploy adapter (Vercel/Cloudflare) behind the existing provider boundary.
+6. Add observability: structured logs, error tracking, and generation latency/cost metrics.
+7. Add admin tooling for manual plan grants and abuse review.
+
+## 10. Advanced feature update (2026-12-14)
+
+- **Redesign My Website**: added a new dashboard flow (New Website -> Redesign a URL). Server validates URL, blocks localhost/private/internal/metadata targets, resolves DNS to prevent SSRF, follows limited redirects, and fetches HTML only (no script execution). FORMA extracts structure/content/style signals, shows an analysis report (strengths, weaknesses, improvements, SEO/UX notes, proposed direction), then creates a redesign project and generates an original static redesign in the existing preview/chat workflow. Rate-limited and auth-protected.
+- **Screenshot to Website**: added a new dashboard flow (New Website -> Screenshot to website). User uploads 1-4 screenshots (PNG/JPG/WebP, size-limited), chooses reproduce closely / inspired original / improve design, adds notes. Images are passed to Gemini as multimodal input for generation; result opens in the existing workspace for conversational edits and preview.
+- **AI provider**: Gemini (`gemini-flash-latest` default) is the active provider; Anthropic remains supported by config. Gemini schema sanitization and long-request timeout are applied.
+- **Pricing**: product set to free in app config (zero credit cost, no plan limits in code). Supabase live DB must also run the free-plan SQL if it was initialized with old limits.
+- **Verification (2026-12-14)**: typecheck pass, lint pass, tests 46/46 pass.
+
+### Known follow-ups
+- Run free-plan SQL on the live Supabase project (if not already applied).
+- Confirm production env vars / Supabase Auth redirect URLs for https://forma.busna1.com.
+- Run a real end-to-end Gemini generation in the deployed environment (provider/model/key/network dependent).
+- Consider storing screenshot uploads in Supabase Storage instead of message metadata for very large images / long-term history.
+- Consider adding URL analysis caching and stronger bot/abuse protection for public deployment.
+
+
+## 11. Advanced features batch 2 (2026-12-15)
+
+- **3 design variations**: describe-mode option creates 3 projects (A minimal luxury / B modern editorial / C dark premium) via `/api/projects/variations`, then `/dashboard/variations` auto-generates and previews each using the existing chat pipeline; user can open any variant and continue editing.
+- **Brand memory**: added `brand_profiles` migration (`supabase/migrations/0002_brand_profile.sql`), `/api/brand` GET/PUT, settings UI, and automatic brand-context injection into generation/edit prompts (with per-project opt-out toggle on new project form).
+- **Design improvement review**: added `/api/projects/[id]/review` (Gemini JSON review) and workspace "Design review" dialog; suggestions can be inserted into the editor for user-approved apply (no automatic overwrite).
+
+### Notes / follow-ups
+- Apply `0002_brand_profile.sql` on the live Supabase DB.
+- Variations currently create 3 separate projects (simple/reliable). Can be optimized later to shared-content multi-variant generation.
+- Review "apply" inserts prompt into composer for explicit user confirmation; can be extended to batch-apply with preview diff.
