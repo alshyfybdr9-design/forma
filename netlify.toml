@@ -1,5 +1,8 @@
-[build]
+﻿[build]
   command = "npm run build"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "GEMINI_MODEL,APP_URL,AI_PROVIDER,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SALES_EMAIL"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
