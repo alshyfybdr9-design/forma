@@ -431,11 +431,11 @@ export function Workspace({
         : dict.workspace.planning;
 
   const composer = (
-    <div className="shrink-0 border-t border-line bg-surface/70 p-3">
+    <div className="shrink-0 border-t border-line bg-white p-3">
       {error ? (
         <div
           role="alert"
-          className="mb-2 rounded-xl border border-danger/20 bg-danger-soft/80 px-3 py-2.5 text-[11.5px] leading-relaxed text-danger"
+          className="mb-2 rounded-[16px] border border-danger/20 bg-danger-soft/80 px-3 py-2.5 text-[11.5px] leading-relaxed text-danger"
         >
           <p className="flex items-start gap-1.5 font-medium">
             <AlertCircle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
@@ -451,14 +451,14 @@ export function Workspace({
       ) : null}
 
       {!aiConfigured ? (
-        <p className="mb-2 flex items-start gap-1.5 rounded-xl border border-line bg-accent-soft/60 px-3 py-2 text-[11px] leading-relaxed">
+        <p className="mb-2 flex items-start gap-1.5 rounded-[16px] border border-line bg-accent-soft/60 px-3 py-2 text-[11px] leading-relaxed">
           <AlertCircle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           {dict.workspace.aiNotConfigured}
         </p>
       ) : null}
 
       {busy ? (
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas px-3 py-2">
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-[16px] border border-line bg-[#faf9ff] px-3 py-2">
           <span className="flex items-center gap-2 text-[11.5px] text-muted">
             <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
             {statusText}
@@ -476,7 +476,7 @@ export function Workspace({
         </div>
       ) : null}
 
-      <div className="rounded-xl border border-line bg-canvas shadow-[0_1px_0_rgba(23,23,15,0.03)] focus-within:border-ink/25 focus-within:ring-2 focus-within:ring-accent/30">
+      <div className="rounded-[18px] border border-line-strong bg-white shadow-[0_1px_2px_rgba(22,18,63,.03)] focus-within:border-accent/40 focus-within:ring-4 focus-within:ring-accent/10">
         <Textarea
           value={draft}
           onChange={(event) => setDraft(event.target.value.slice(0, 2000))}
@@ -519,7 +519,7 @@ export function Workspace({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface/65 px-3 backdrop-blur sm:px-4">
+      <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-line bg-white/90 px-3 backdrop-blur sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <Button asChild variant="ghost" size="iconSm" aria-label={dict.workspace.backToDashboard}>
             <Link href="/dashboard">
@@ -543,7 +543,7 @@ export function Workspace({
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="me-1 hidden items-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-1 text-[10.5px] text-muted tabular-nums md:inline-flex">
+          <span className="me-1 hidden items-center gap-1.5 rounded-full border border-line bg-[#faf9ff] px-3 py-1.5 text-[11px] font-medium text-muted tabular-nums md:inline-flex">
             <Sparkles className="size-3 text-accent-strong" aria-hidden="true" />
             {formatNumber(credits, locale)}
           </span>
@@ -635,8 +635,8 @@ export function Workspace({
 
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-3.5 py-4">
             {visibleMessages.length === 0 && !busy ? (
-              <div className="rounded-2xl border border-dashed border-line-strong bg-surface px-4 py-6">
-                <span className="grid size-9 place-items-center rounded-full bg-accent-soft text-accent-ink">
+              <div className="rounded-[22px] border border-dashed border-line-strong bg-white px-4 py-6">
+                <span className="grid size-9 place-items-center rounded-[13px] bg-[#fff3c4] text-[#8a5a00]">
                   <MessageSquare className="size-4" aria-hidden="true" />
                 </span>
                 <h3 className="mt-3 text-[15px] font-light tracking-tight">
@@ -654,7 +654,7 @@ export function Workspace({
                       key={example}
                       type="button"
                       onClick={() => setDraft(example)}
-                      className="rounded-full border border-line bg-canvas px-2.5 py-1 text-[10.5px] text-ink/75 transition-colors hover:border-ink/25 hover:text-ink"
+                      className="rounded-full border border-line bg-white px-2.5 py-1 text-[10.5px] text-ink/75 transition-colors hover:bg-accent-soft/60 hover:text-[#4332e0]"
                     >
                       {example}
                     </button>
@@ -667,16 +667,16 @@ export function Workspace({
               {visibleMessages.map((message) =>
                 message.role === "user" ? (
                   <div key={message.id} className="flex justify-end">
-                    <div className="max-w-[88%] rounded-2xl rounded-ee-md bg-ink px-3.5 py-2.5 text-[12px] leading-relaxed text-canvas whitespace-pre-wrap">
+                    <div className="max-w-[90%] rounded-[18px] rounded-ee-md bg-accent px-3.5 py-2.5 text-[12px] leading-relaxed text-white whitespace-pre-wrap shadow-[0_10px_20px_-14px_rgba(91,75,255,.9)]">
                       {message.content}
                     </div>
                   </div>
                 ) : (
                   <div key={message.id} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[10px] bg-[#FFD447]">
                       <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                     </span>
-                    <div className="min-w-0 max-w-[92%] rounded-2xl rounded-ss-md border border-line bg-surface px-3.5 py-2.5">
+                    <div className="min-w-0 max-w-[92%] rounded-[18px] rounded-ss-md border border-line bg-[#f7f6ff] px-3.5 py-2.5">
                       <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-ink/85">
                         {message.content}
                       </p>
@@ -687,7 +687,7 @@ export function Workspace({
 
               {busy ? (
                 <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[10px] bg-[#FFD447]">
                     <Loader2 className="size-3 animate-spin text-accent" aria-hidden="true" />
                   </span>
                   <div className="rounded-2xl rounded-ss-md border border-line bg-surface px-3.5 py-2.5">
@@ -715,7 +715,7 @@ export function Workspace({
         </section>
 
         <section
-          className={`min-h-0 min-w-0 flex-1 bg-[#e9e4d7] lg:flex ${
+          className={`min-h-0 min-w-0 flex-1 bg-[radial-gradient(circle_at_1px_1px,rgba(91,75,255,.12)_1px,transparent_1.3px)_0_0/20px_20px,linear-gradient(160deg,#f3f1ff_0%,#faf9ff_55%,#fff4ee_100%)] lg:flex ${
             mobileTab === "preview" ? "flex w-full" : "hidden"
           }`}
           aria-label={dict.workspace.previewTitle}

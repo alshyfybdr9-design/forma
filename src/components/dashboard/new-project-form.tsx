@@ -209,7 +209,7 @@ export function NewProjectForm({
 
   const tabClass = (active: boolean) =>
     `inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-medium transition-colors ${
-      active ? "bg-ink text-canvas" : "border border-line bg-surface text-muted hover:text-ink"
+      active ? "bg-accent text-white shadow-[0_8px_18px_-10px_rgba(91,75,255,.8)]" : "border border-line bg-white text-muted hover:bg-accent-soft/50 hover:text-ink"
     }`;
 
   return (
@@ -344,7 +344,7 @@ export function NewProjectForm({
                 ["inspired", dict.dashboard.screenshotStyleInspired],
                 ["improve", dict.dashboard.screenshotStyleImprove],
               ] as const).map(([value, label]) => (
-                <label key={value} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[12px] ${style === value ? "border-ink/20 bg-accent-soft/40" : "border-line bg-surface"}`}>
+                <label key={value} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[12px] ${style === value ? "border-[#cfc6ff] bg-[#f3f1ff]" : "border-line bg-surface"}`}>
                   <input type="radio" name="screenshot-style" value={value} checked={style === value} onChange={() => setStyle(value)} className="mt-0.5" />
                   <span>{label}</span>
                 </label>

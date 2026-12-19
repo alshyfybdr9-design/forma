@@ -85,7 +85,7 @@ export default async function SetupPage() {
             {steps.map((step, index) => (
               <div
                 key={step.title}
-                className="flex flex-col rounded-2xl border border-line bg-surface p-5"
+                className="flex flex-col rounded-[24px] border border-line bg-white shadow-[0_1px_2px_rgba(22,18,63,.04)] p-5"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid size-8 place-items-center rounded-full bg-ink text-canvas">

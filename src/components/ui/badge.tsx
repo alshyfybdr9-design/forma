@@ -7,9 +7,9 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-transparent bg-ink text-canvas",
-        accent: "border-transparent bg-accent-soft text-accent-ink",
-        outline: "border-line-strong bg-transparent text-muted",
+        default: "border-transparent bg-accent text-white",
+        accent: "border-transparent bg-accent-soft text-[#4332e0]",
+        outline: "border-line-strong bg-white text-muted",
         success: "border-success/15 bg-success/10 text-success",
         muted: "border-transparent bg-ink/[0.055] text-muted",
         danger: "border-danger/15 bg-danger-soft text-danger",

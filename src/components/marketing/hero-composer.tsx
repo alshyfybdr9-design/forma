@@ -63,8 +63,8 @@ export function HeroComposer({
           submit();
         }}
         className={cn(
-          "group relative rounded-2xl border bg-surface p-2 text-start shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_20px_50px_-30px_rgba(23,23,15,0.35)] transition-all duration-300",
-          focused ? "border-ink/25 ring-4 ring-accent/25" : "border-line-strong",
+          "group relative rounded-[24px] border bg-white/95 p-2 text-start shadow-[0_20px_55px_-30px_rgba(41,30,120,.35)] transition-all duration-300 backdrop-blur",
+          focused ? "border-accent/35 ring-4 ring-accent/10" : "border-line-strong",
         )}
       >
         <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
@@ -118,7 +118,7 @@ export function HeroComposer({
                   );
                   areaRef.current?.focus();
                 }}
-                className="rounded-full border border-line bg-canvas/60 px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-ink/25 hover:text-ink"
+                className="rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-[#cfc6ff] hover:bg-accent-soft/50 hover:text-[#4332e0]"
               >
                 {example}
               </button>
@@ -126,7 +126,7 @@ export function HeroComposer({
           </div>
           <button
             type="submit"
-            className="group/btn inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-ink px-5 text-sm font-medium text-canvas transition-all hover:bg-ink-soft active:scale-[0.99]"
+            className="group/btn inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(91,75,255,.85)] transition-all hover:-translate-y-[1px] hover:bg-accent-strong active:scale-[0.99]"
           >
             {authed ? dict.landing.promptCta : dict.landing.promptCtaAuth}
             <ArrowUpRight

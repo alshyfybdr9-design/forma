@@ -39,7 +39,7 @@ export function PlanCta({
   return (
     <>
       <Button
-        variant={planCode === "pro" ? "accent" : "outline"}
+        variant={planCode === "pro" ? "default" : "outline"}
         className="w-full"
         onClick={() => setOpen(true)}
       >

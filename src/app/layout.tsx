@@ -1,28 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Instrument_Serif } from "next/font/google";
+import {
+  Alexandria,
+  Rubik,
+} from "next/font/google";
 import { Providers } from "@/components/providers";
 import { getAppUrl } from "@/lib/env";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { dirForLocale, htmlLang } from "@/lib/i18n/config";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans_Arabic({
+const rubik = Rubik({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-plex",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-rubik",
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+const alexandria = Alexandria({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-alexandria",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#f5f1e8",
+  themeColor: "#f7f6ff",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,7 +67,7 @@ export default async function RootLayout({
       lang={htmlLang(locale)}
       dir={dirForLocale(locale)}
       data-scroll-behavior="smooth"
-      className={`${plex.variable} ${instrument.variable}`}
+      className={`${rubik.variable} ${alexandria.variable}`}
     >
       <body className="min-h-dvh antialiased">
         <Providers>{children}</Providers>

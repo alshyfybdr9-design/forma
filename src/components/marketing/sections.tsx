@@ -21,7 +21,7 @@ export function PricingSection({
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="eyebrow">{dict.landing.pricing.eyebrow}</p>
-            <h2 className="mt-4 text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.06] tracking-[-0.035em]">
+            <h2 className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.2] tracking-[-0.03em] text-ink">
               {dict.landing.pricing.title}
             </h2>
           </div>
@@ -47,12 +47,12 @@ export function PricingSection({
                 className={cn(
                   "relative flex flex-col rounded-2xl border p-6 md:p-7",
                   highlighted
-                    ? "border-ink bg-ink text-canvas shadow-[0_30px_70px_-40px_rgba(23,23,15,0.65)]"
+                    ? "border-[#2d227c] bg-[linear-gradient(155deg,#241c6a,#16123f_70%)] text-white shadow-[0_34px_64px_-30px_rgba(34,26,99,.65)]"
                     : "border-line bg-surface",
                 )}
               >
                 {highlighted ? (
-                  <span className="absolute -top-3 start-6 rounded-full bg-accent px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent-ink">
+                  <span className="absolute -top-3 start-6 rounded-full bg-accent px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#16123f]">
                     {dict.landing.pricing.popular}
                   </span>
                 ) : null}
@@ -60,7 +60,7 @@ export function PricingSection({
                   <h3
                     className={cn(
                       "text-base font-medium",
-                      highlighted ? "text-canvas" : "text-ink",
+                      highlighted ? "text-white" : "text-ink",
                     )}
                   >
                     {name}
@@ -68,7 +68,7 @@ export function PricingSection({
                   <span
                     className={cn(
                       "text-[10px] uppercase tracking-[0.14em]",
-                      highlighted ? "text-canvas/45" : "text-muted/70",
+                      highlighted ? "text-white/45" : "text-muted/70",
                     )}
                   >
                     {code === "free"
@@ -83,7 +83,7 @@ export function PricingSection({
                   <span
                     className={cn(
                       "pb-1 text-[12px]",
-                      highlighted ? "text-canvas/55" : "text-muted",
+                      highlighted ? "text-white/55" : "text-muted",
                     )}
                   >
                     {dict.common.sar}
@@ -93,7 +93,7 @@ export function PricingSection({
                 <div
                   className={cn(
                     "my-6 h-px w-full",
-                    highlighted ? "bg-canvas/15" : "bg-line",
+                    highlighted ? "bg-white/15" : "bg-line",
                   )}
                 />
                 <ul className="space-y-3">
@@ -102,7 +102,7 @@ export function PricingSection({
                       <span
                         className={cn(
                           "mt-0.5 grid size-4 shrink-0 place-items-center rounded-full",
-                          highlighted ? "bg-accent text-accent-ink" : "bg-accent-soft text-ink",
+                          highlighted ? "bg-[#FFD447] text-[#16123f]" : "bg-[#ece9ff] text-[#4332e0]",
                         )}
                       >
                         <Check className="size-2.5" strokeWidth={3} aria-hidden="true" />
@@ -110,7 +110,7 @@ export function PricingSection({
                       <span
                         className={cn(
                           "text-[13px] leading-relaxed",
-                          highlighted ? "text-canvas/80" : "text-ink/75",
+                          highlighted ? "text-white/80" : "text-ink/75",
                         )}
                       >
                         {feature}
@@ -139,7 +139,7 @@ export function FaqSection({ dict }: { dict: Dictionary }) {
       <div className="container-forma grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="eyebrow">{dict.landing.faq.eyebrow}</p>
-          <h2 className="mt-4 max-w-sm text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.06] tracking-[-0.035em]">
+          <h2 className="mt-4 max-w-sm text-[clamp(2rem,4vw,3.2rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.2] tracking-[-0.03em] text-ink">
             {dict.landing.faq.title}
           </h2>
         </div>

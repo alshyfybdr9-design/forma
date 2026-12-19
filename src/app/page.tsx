@@ -36,42 +36,45 @@ export default async function LandingPage() {
         {/* Hero */}
         <section
           id="build"
-          className="noise relative scroll-mt-24 overflow-hidden pb-16 pt-14 md:pb-24 md:pt-24"
+          className="relative scroll-mt-24 overflow-hidden pb-16 pt-14 md:pb-24 md:pt-24"
         >
-          <div className="hero-grid pointer-events-none absolute inset-x-0 top-0 h-[38rem]" />
+          <div className="pointer-events-none absolute inset-0">
+            <div className="absolute -top-36 end-[-8rem] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(255,212,71,.30),rgba(255,212,71,0)_68%)]" />
+            <div className="absolute -bottom-40 start-[-10rem] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(255,122,69,.16),rgba(255,122,69,0)_68%)]" />
+            <div className="hero-grid absolute inset-x-0 top-0 h-[42rem]" />
+          </div>
           <div className="container-forma relative">
             <div className="mx-auto max-w-4xl text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/70 px-3 py-1.5 text-[11px] font-medium text-muted backdrop-blur">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-strong opacity-60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-accent-strong" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/90 px-3 py-1.5 text-[12px] font-medium text-ink-soft shadow-[0_1px_2px_rgba(22,18,63,.05)] backdrop-blur">
+                <span className="grid size-6 place-items-center rounded-full bg-[#fff2ec] text-[#ff7a45]">
+                  <Sparkles className="size-3.5" aria-hidden="true" />
                 </span>
                 {dict.landing.badge}
               </span>
 
-              <h1 className="mt-7 text-[clamp(2.7rem,7.4vw,6rem)] font-light leading-[1.02] tracking-[-0.045em]">
+              <h1 className="mt-7 text-[clamp(2.6rem,7.2vw,5.8rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
                 {dict.landing.headline}
                 <br />
-                <span className="relative inline-block">
+                <span className="relative inline-block text-accent">
                   {dict.landing.headlineAccent}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 320 12"
                     preserveAspectRatio="none"
-                    className="absolute -bottom-2 start-0 h-2.5 w-[36%] text-accent-strong md:-bottom-3"
+                    className="absolute -bottom-2 start-0 h-3 w-full text-[#ff7a45] md:-bottom-3"
                   >
                     <path
                       d="M2 8.5C78 3.5 186 2.5 318 6"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="4"
+                      strokeWidth="4.5"
                       strokeLinecap="round"
                     />
                   </svg>
                 </span>
               </h1>
 
-              <p className="mx-auto mt-7 max-w-2xl text-[15px] leading-[1.8] text-muted md:text-[16.5px]">
+              <p className="mx-auto mt-7 max-w-2xl text-[16px] leading-[1.95] text-muted md:text-[17px]">
                 {dict.landing.subheadline}
               </p>
             </div>
@@ -106,23 +109,23 @@ export default async function LandingPage() {
 
             {/* Showcase */}
             <div className="relative mx-auto mt-14 max-w-5xl md:mt-20">
-              <div className="absolute -inset-x-8 top-8 bottom-0 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(201,243,106,0.32),transparent_65%)] blur-2xl" />
-              <figure className="site-frame relative mx-auto overflow-hidden rounded-2xl p-1.5 md:p-2">
-                <div className="flex items-center justify-between px-4 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-line-strong" />
-                    <span className="size-2 rounded-full bg-line-strong" />
-                    <span className="size-2 rounded-full bg-line-strong" />
+              <div className="absolute -inset-x-8 top-10 bottom-0 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(91,75,255,0.16),transparent_62%)] blur-2xl" />
+              <figure className="relative mx-auto overflow-hidden rounded-[28px] border border-line bg-white/90 p-2.5 shadow-[0_40px_90px_-40px_rgba(41,30,120,.45)] backdrop-blur md:p-3">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-4">
+                  <div className="flex items-center gap-1.5">
+                    <span className="size-2.5 rounded-full bg-[#ff9d7e]" />
+                    <span className="size-2.5 rounded-full bg-[#ffd95e]" />
+                    <span className="size-2.5 rounded-full bg-[#8ce0bd]" />
                   </div>
-                  <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[10px] text-muted">
+                  <span className="rounded-full border border-line bg-white px-3 py-1 text-[10px] font-medium text-muted shadow-sm">
                     forma.site / tavola
                   </span>
-                  <span className="flex items-center gap-1.5 text-[10px] text-muted">
-                    <span className="size-1.5 rounded-full bg-accent-strong" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e1fbf0] px-2.5 py-1 text-[10px] font-semibold text-[#0c7c57]">
+                    <span className="size-1.5 rounded-full bg-[#12b47e]" />
                     {dict.workspace.previewTitle}
                   </span>
                 </div>
-                <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line">
+                <div className="aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-line bg-white">
                   <SiteMock
                     variant="restaurant"
                     locale={locale}
@@ -156,7 +159,7 @@ export default async function LandingPage() {
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="eyebrow">{dict.landing.templates.eyebrow}</p>
-                <h2 className="mt-4 max-w-lg text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.06] tracking-[-0.035em]">
+                <h2 className="mt-4 max-w-lg text-[clamp(2rem,4vw,3.2rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.2] tracking-[-0.03em] text-ink">
                   {dict.landing.templates.title}
                 </h2>
               </div>
@@ -176,7 +179,7 @@ export default async function LandingPage() {
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
               <div>
                 <p className="eyebrow">{dict.landing.how.eyebrow}</p>
-                <h2 className="mt-4 max-w-md text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.06] tracking-[-0.035em]">
+                <h2 className="mt-4 max-w-md text-[clamp(2rem,4vw,3.2rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.2] tracking-[-0.03em] text-ink">
                   {dict.landing.how.title}
                 </h2>
                 <p className="mt-6 max-w-sm text-[13.5px] leading-[1.8] text-muted">
@@ -184,7 +187,7 @@ export default async function LandingPage() {
                 </p>
                 <Link
                   href={authed ? "/#build" : "/signup"}
-                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-canvas transition-colors hover:bg-ink-soft"
+                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(91,75,255,.85)] transition-all hover:-translate-y-[1px] hover:bg-accent-strong"
                 >
                   {dict.landing.promptCtaAuth}
                   <ArrowUpRight className="size-4 flip-x" aria-hidden="true" />
@@ -193,7 +196,7 @@ export default async function LandingPage() {
               <ol className="divide-y divide-line border-y border-line">
                 {dict.landing.how.steps.map((step, index) => (
                   <li key={step.title} className="grid gap-3 py-7 sm:grid-cols-[4rem_1fr] sm:gap-6">
-                    <span className="font-serif text-3xl italic text-muted/45">
+                    <span className="font-[family-name:var(--font-alexandria)] text-3xl font-extrabold text-accent/35">
                       0{index + 1}
                     </span>
                     <div>
@@ -215,7 +218,7 @@ export default async function LandingPage() {
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="eyebrow text-canvas/45">{dict.landing.principles.eyebrow}</p>
-                <h2 className="mt-4 max-w-xl text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.06] tracking-[-0.035em] text-canvas">
+                <h2 className="mt-4 max-w-xl text-[clamp(2rem,4vw,3.2rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.2] tracking-[-0.03em] text-white">
                   {dict.landing.principles.title}
                 </h2>
               </div>
@@ -258,26 +261,26 @@ export default async function LandingPage() {
         {/* Closing CTA */}
         <section className="border-t border-line py-20 md:py-28">
           <div className="container-forma">
-            <div className="noise relative overflow-hidden rounded-3xl border border-line bg-accent-soft px-6 py-14 text-center md:px-16 md:py-20">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(201,243,106,0.7),transparent_60%)]" />
+            <div className="relative overflow-hidden rounded-[36px] border border-[#d9d2ff] bg-[linear-gradient(140deg,#1b1457_0%,#2d227c_55%,#5b4bff_120%)] px-6 py-14 text-center text-white shadow-[0_40px_80px_-40px_rgba(34,26,99,.65)] md:px-16 md:py-20">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_12%,rgba(255,122,69,.28),transparent_32%),radial-gradient(circle_at_90%_90%,rgba(255,212,71,.18),transparent_32%)]" />
               <div className="relative">
-                <h2 className="mx-auto max-w-2xl text-[clamp(2rem,4.4vw,3.8rem)] font-light leading-[1.05] tracking-[-0.04em]">
+                <h2 className="mx-auto max-w-2xl text-[clamp(2rem,4.4vw,3.6rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-white">
                   {dict.landing.headline} {dict.landing.headlineAccent}
                 </h2>
-                <p className="mx-auto mt-5 max-w-xl text-[13.5px] leading-[1.8] text-ink/60">
+                <p className="mx-auto mt-5 max-w-xl text-[14px] leading-[1.9] text-white/72">
                   {dict.landing.subheadline}
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <Link
                     href={authed ? "/#build" : "/signup"}
-                    className="inline-flex h-12 items-center gap-2 rounded-xl bg-ink px-6 text-sm font-medium text-canvas transition-colors hover:bg-ink-soft"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(91,75,255,.85)] transition-all hover:-translate-y-[1px] hover:bg-accent-strong"
                   >
                     {dict.landing.promptCta}
                     <ArrowUpRight className="size-4 flip-x" aria-hidden="true" />
                   </Link>
                   <a
                     href="#templates"
-                    className="inline-flex h-12 items-center rounded-xl border border-ink/15 px-6 text-sm font-medium text-ink transition-colors hover:bg-ink/[0.04]"
+                    className="inline-flex h-12 items-center rounded-full border border-line-strong bg-white px-7 text-sm font-semibold text-ink transition-all hover:-translate-y-[1px] hover:bg-accent-soft/40"
                   >
                     {dict.landing.templates.eyebrow}
                   </a>

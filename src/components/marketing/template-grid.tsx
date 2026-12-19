@@ -35,7 +35,7 @@ export function TemplateGrid({
               .getElementById("build")
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
           }}
-          className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface text-start transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_24px_50px_-30px_rgba(23,23,15,0.35)]"
+          className="group flex flex-col overflow-hidden rounded-[24px] border border-line bg-white text-start shadow-[0_1px_2px_rgba(22,18,63,.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#cfc6ff] hover:shadow-[0_28px_55px_-30px_rgba(41,30,120,.35)]"
           aria-label={`${dict.landing.templates.use}: ${item.name}`}
         >
           <div className="relative overflow-hidden border-b border-line">
@@ -59,7 +59,7 @@ export function TemplateGrid({
                 {dict.landing.templates.use}
               </p>
             </div>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-canvas">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white text-muted transition-all group-hover:-translate-y-0.5 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
               <ArrowUpRight className="size-3.5 flip-x" aria-hidden="true" />
             </span>
           </div>

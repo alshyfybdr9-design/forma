@@ -1,34 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #f5f1e8;
-  --color-surface: #fbf8f1;
+  --color-canvas: #f7f6ff;
+  --color-surface: #ffffff;
   --color-elevated: #ffffff;
-  --color-ink: #17170f;
-  --color-ink-soft: #2b2b22;
-  --color-muted: #706d62;
-  --color-line: #e2ddd0;
-  --color-line-strong: #cfc9b9;
-  --color-accent: #c9f36a;
-  --color-accent-strong: #abe32f;
-  --color-accent-soft: #eef9ce;
-  --color-accent-ink: #182105;
-  --color-danger: #b23a2f;
-  --color-danger-soft: #fbeae7;
-  --color-success: #2f6b45;
+  --color-ink: #16123f;
+  --color-ink-soft: #2b245e;
+  --color-muted: #66618c;
+  --color-line: #e7e4f5;
+  --color-line-strong: #d8d3ef;
+  --color-accent: #5b4bff;
+  --color-accent-strong: #4332e0;
+  --color-accent-soft: #ece9ff;
+  --color-accent-ink: #ffffff;
+  --color-gold: #ffd447;
+  --color-sun: #ffd447;
+  --color-sun-soft: #fff3c4;
+  --color-orange: #ff7a45;
+  --color-danger: #d94a4a;
+  --color-danger-soft: #ffe4e4;
+  --color-success: #129c6e;
 
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-sans: var(--font-rubik), var(--font-alexandria), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
-  --font-serif: var(--font-instrument), "Times New Roman", Georgia, serif;
+  --font-serif: var(--font-alexandria), "Times New Roman", Georgia, serif;
 
   --radius-xl: 0.875rem;
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
 
-  --shadow-soft: 0 1px 2px rgba(23, 23, 15, 0.04),
-    0 12px 32px -12px rgba(23, 23, 15, 0.12);
-  --shadow-lift: 0 2px 4px rgba(23, 23, 15, 0.05),
-    0 24px 60px -24px rgba(23, 23, 15, 0.24);
+  --shadow-soft: 0 1px 2px rgba(22, 18, 63, 0.05), 0 8px 24px -10px rgba(22, 18, 63, 0.12);
+  --shadow-lift: 0 10px 24px rgba(22, 18, 63, 0.06), 0 30px 70px -30px rgba(41, 30, 120, 0.28);
 
   --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade: fade 0.5s ease both;
@@ -92,7 +94,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.7;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "kern" 1, "liga" 1;
@@ -201,12 +203,20 @@
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: #4332e0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .eyebrow::before {
+    content: "✦";
+    font-size: 11px;
+    color: var(--color-orange);
+    line-height: 1;
   }
 
   .hairline {
@@ -216,18 +226,9 @@
   }
 
   .hero-grid {
-    background-image: linear-gradient(
-        to right,
-        color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+    background-image: radial-gradient(rgba(91, 75, 255, 0.18) 1.1px, transparent 1.1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 65% 60% at 50% 20%, #000 0%, transparent 78%);
   }
 
   .site-frame {

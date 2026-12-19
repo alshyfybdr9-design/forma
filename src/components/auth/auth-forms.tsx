@@ -58,7 +58,7 @@ export function LoginForm({
 
   return (
     <div>
-      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-light leading-[1.08] tracking-[-0.035em]">
+      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
         {dict.auth.loginTitle}
       </h1>
       <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
@@ -133,10 +133,10 @@ export function SignupForm({ dict, next }: { dict: Dictionary; next: string }) {
   if (state.status === "success") {
     return (
       <div className="text-center sm:text-start">
-        <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-ink">
+        <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-[#4332e0]">
           <Mail className="size-5" aria-hidden="true" />
         </span>
-        <h1 className="mt-6 text-[clamp(1.8rem,4vw,2.5rem)] font-light leading-[1.1] tracking-[-0.035em]">
+        <h1 className="mt-6 text-[clamp(1.8rem,4vw,2.5rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
           {dict.auth.checkEmailTitle}
         </h1>
         <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
@@ -156,7 +156,7 @@ export function SignupForm({ dict, next }: { dict: Dictionary; next: string }) {
 
   return (
     <div>
-      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-light leading-[1.08] tracking-[-0.035em]">
+      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
         {dict.auth.signupTitle}
       </h1>
       <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
@@ -236,10 +236,10 @@ export function ForgotPasswordForm({ dict }: { dict: Dictionary }) {
   if (state.status === "success") {
     return (
       <div>
-        <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-ink">
+        <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-[#4332e0]">
           <Mail className="size-5" aria-hidden="true" />
         </span>
-        <h1 className="mt-6 text-[clamp(1.8rem,4vw,2.5rem)] font-light leading-[1.1] tracking-[-0.035em]">
+        <h1 className="mt-6 text-[clamp(1.8rem,4vw,2.5rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
           {dict.auth.resetSentTitle}
         </h1>
         <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
@@ -254,7 +254,7 @@ export function ForgotPasswordForm({ dict }: { dict: Dictionary }) {
 
   return (
     <div>
-      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-light leading-[1.08] tracking-[-0.035em]">
+      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
         {dict.auth.forgotTitle}
       </h1>
       <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
@@ -300,7 +300,7 @@ export function ResetPasswordForm({
 
   return (
     <div>
-      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-light leading-[1.08] tracking-[-0.035em]">
+      <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-[family-name:var(--font-alexandria)] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink">
         {dict.auth.resetTitle}
       </h1>
       <p className="mt-3 text-[13.5px] leading-relaxed text-muted">

@@ -99,9 +99,9 @@ export function PreviewPanel({
 
   const renderToolbar = () => {
     return (
-      <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface/80 px-3 backdrop-blur">
+      <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-white/90 px-3 backdrop-blur">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="hidden size-1.5 shrink-0 rounded-full bg-accent-strong sm:block" aria-hidden="true" />
+          <span className="hidden size-1.5 shrink-0 rounded-full bg-[#12b47e] sm:block" aria-hidden="true" />
           <span className="hidden max-w-36 truncate text-[12px] text-muted sm:block">
             {dict.workspace.previewTitle}
           </span>
@@ -111,7 +111,7 @@ export function PreviewPanel({
               <select
                 value={preview.entry}
                 onChange={(event) => onNavigate(event.target.value)}
-                className="h-8 max-w-44 truncate rounded-lg border border-line bg-canvas px-2 text-[11.5px] text-ink outline-none focus-visible:border-ink/30"
+                className="h-8 max-w-44 truncate rounded-[10px] border border-line-strong bg-white px-2 text-[11.5px] text-ink outline-none focus-visible:border-accent/40"
               >
                 {preview.pages.map((page) => (
                   <option key={page.path} value={page.path}>
@@ -124,7 +124,7 @@ export function PreviewPanel({
         </div>
 
         <div className="flex items-center gap-1">
-          <div className="me-1 hidden items-center gap-0.5 rounded-lg border border-line bg-canvas p-0.5 sm:flex">
+          <div className="me-1 hidden items-center gap-0.5 rounded-xl border border-line bg-[#faf9ff] p-0.5 sm:flex">
             {devices.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -133,8 +133,8 @@ export function PreviewPanel({
                 aria-label={label}
                 aria-pressed={device === id}
                 className={cn(
-                  "grid size-7 place-items-center rounded-md text-muted transition-colors hover:text-ink",
-                  device === id && "bg-surface text-ink shadow-[0_1px_2px_rgba(23,23,15,0.08)]",
+                  "grid size-7 place-items-center rounded-lg text-muted transition-colors hover:text-[#4332e0]",
+                  device === id && "bg-white text-[#4332e0] shadow-[0_1px_2px_rgba(22,18,63,.08)]",
                 )}
               >
                 <Icon className="size-3.5" aria-hidden="true" />
@@ -183,14 +183,14 @@ export function PreviewPanel({
       return (
         <div className="flex h-full items-center justify-center p-6">
           <div className="max-w-sm text-center">
-            <span className="mx-auto flex size-12 items-center justify-center rounded-full border border-line-strong bg-surface">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-[16px] border border-line-strong bg-white shadow-[0_1px_2px_rgba(22,18,63,.04)]">
               {busy ? (
                 <Loader2 className="size-5 animate-spin text-muted" aria-hidden="true" />
               ) : (
                 <Wand2 className="size-5" aria-hidden="true" />
               )}
             </span>
-            <h3 className="mt-4 text-lg font-light tracking-tight">
+            <h3 className="mt-4 text-lg font-bold tracking-tight text-ink">
               {dict.workspace.previewEmpty}
             </h3>
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
@@ -213,8 +213,8 @@ export function PreviewPanel({
           className={cn(
             "relative h-full w-full overflow-hidden bg-white transition-[max-width] duration-300",
             fullscreen
-              ? "sm:max-w-[1440px] sm:rounded-xl sm:shadow-[0_30px_80px_-40px_rgba(23,23,15,0.55)]"
-              : cn(DEVICE_WIDTHS[device], "sm:rounded-xl sm:border sm:border-line sm:shadow-[0_18px_50px_-34px_rgba(23,23,15,0.5)]"),
+              ? "sm:max-w-[1440px] sm:rounded-xl sm:shadow-[0_40px_90px_-40px_rgba(41,30,120,.45)]"
+              : cn(DEVICE_WIDTHS[device], "sm:rounded-xl sm:border sm:border-line sm:shadow-[0_24px_50px_-30px_rgba(22,18,63,.38)]"),
           )}
         >
           <iframe
@@ -231,15 +231,15 @@ export function PreviewPanel({
 
   if (fullscreen) {
     return (
-      <div className="fixed inset-0 z-[90] flex flex-col bg-canvas">
+      <div className="fixed inset-0 z-[90] flex flex-col bg-[#f7f6ff]">
         {renderToolbar()}
         <div
           className="flex-1 overflow-auto p-3 sm:p-6"
           style={{
-            backgroundColor: "#e9e4d7",
+            backgroundColor: "#f7f6ff",
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(23,23,15,0.1) 1px, transparent 0)",
-            backgroundSize: "18px 18px",
+              "radial-gradient(circle at 1px 1px, rgba(91,75,255,.12) 1px, transparent 1.3px), linear-gradient(160deg, #f3f1ff 0%, #faf9ff 55%, #fff4ee 100%)",
+            backgroundSize: "20px 20px, auto",
           }}
         >
           {renderFrame()}
@@ -254,10 +254,10 @@ export function PreviewPanel({
       <div
         className="flex min-h-0 flex-1 overflow-auto p-3 sm:p-5"
         style={{
-          backgroundColor: "#e9e4d7",
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(23,23,15,0.1) 1px, transparent 0)",
-          backgroundSize: "18px 18px",
+          backgroundColor: "#f7f6ff",
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, rgba(91,75,255,.12) 1px, transparent 1.3px), linear-gradient(160deg, #f3f1ff 0%, #faf9ff 55%, #fff4ee 100%)",
+            backgroundSize: "20px 20px, auto",
         }}
       >
         {renderFrame()}

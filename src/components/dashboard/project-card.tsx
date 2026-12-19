@@ -101,7 +101,7 @@ export function ProjectCard({
   }
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_20px_46px_-30px_rgba(23,23,15,0.5)]">
+    <div className="group flex flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_1px_2px_rgba(22,18,63,.04)] transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#cfc6ff] hover:shadow-[0_24px_50px_-28px_rgba(41,30,120,.35)]">
       <Link
         href={`/dashboard/projects/${project.id}`}
         className="relative block aspect-[16/10] overflow-hidden"

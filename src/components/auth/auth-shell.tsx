@@ -55,16 +55,16 @@ export function AuthShell({
         </footer>
       </div>
 
-      <aside className="relative hidden overflow-hidden bg-ink lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(201,243,106,0.16),transparent_50%)]" />
+      <aside className="relative hidden overflow-hidden bg-[#1a1450] lg:block">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,212,71,0.22),transparent_34%),radial-gradient(circle_at_82%_75%,rgba(91,75,255,0.35),transparent_38%)]" />
         <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
-          <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-canvas/40">
-            <span className="size-1.5 rounded-full bg-accent" />
+          <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-white/55">
+            <span className="size-2 rounded-full bg-[#FFD447]" />
             {dict.common.tagline}
           </div>
 
           <div className="mx-auto w-full max-w-lg">
-            <div className="site-frame rotate-[-1.5deg] p-1.5 shadow-[0_50px_100px_-40px_rgba(0,0,0,0.7)]">
+            <div className="site-frame rotate-[-1.5deg] border-white/20 bg-white p-1.5 shadow-[0_50px_100px_-40px_rgba(0,0,0,0.55)]">
               <div className="aspect-[4/3] overflow-hidden rounded-xl">
                 <SiteMock
                   variant="restaurant"
@@ -74,22 +74,22 @@ export function AuthShell({
                 />
               </div>
             </div>
-            <div className="mt-6 flex items-center justify-between gap-4 border-t border-canvas/10 pt-5">
+            <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
               <div>
-                <p className="font-serif text-lg italic text-canvas">
+                <p className="font-[family-name:var(--font-alexandria)] text-xl font-bold text-white">
                   {dict.landing.templates.items[0]?.name}
                 </p>
-                <p className="mt-0.5 text-[11px] text-canvas/40">
+                <p className="mt-0.5 text-[12px] text-white/45">
                   {dict.landing.templates.items[0]?.category}
                 </p>
               </div>
-              <span className="rounded-full border border-canvas/15 px-3 py-1 text-[10px] text-canvas/50">
+              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-white/65">
                 {dict.workspace.previewTitle}
               </span>
             </div>
           </div>
 
-          <blockquote className="max-w-md text-[clamp(1.2rem,2vw,1.6rem)] font-light leading-[1.5] tracking-[-0.02em] text-canvas/80">
+          <blockquote className="max-w-md text-[clamp(1.2rem,2vw,1.7rem)] font-semibold leading-[1.5] tracking-[-0.02em] text-white/85">
             “{dict.landing.templates.subtitle}”
           </blockquote>
         </div>
