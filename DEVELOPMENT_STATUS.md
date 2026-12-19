@@ -348,7 +348,7 @@ No credentials were invented, no paid services were created, and nothing was dep
 
 - The live app is the Git-linked Netlify site `clinquant-swan-81178a`, serving `https://forma.busna1.com` from `main` of `https://github.com/alshyfybdr9-design/forma.git`.
 - The static `forma-studio/` prototype was **not** deployed over the live app. Its visual language is being ported into the real `forma/` app instead.
-- The generation blocker was `gemini-flash-latest` returning HTTP 503/high demand. Code now prefers `gemini-3.1-flash-lite` with fallbacks (`17fe4f3`, `793a7c8`). Netlify published `main@793a7c8`.
+- The generation blocker was `gemini-flash-latest` returning HTTP 503/high demand. Code now prefers `gemini-3.1-flash-lite` with fallbacks (`17fe4f3`, `793a7c8`). Netlify published `main@793a7c8` for the generation fix, then `main@a14a5ef` for the UI restyle.
 - `/api/setup/status` may still report `GEMINI_MODEL` as `gemini-flash-latest` from Netlify env; the runtime fallback chain still selects a working model. Setting Netlify env `GEMINI_MODEL=gemini-3.1-flash-lite` is optional but removes the misleading status label.
 - Production end-to-end generation is still not confirmed 100 percent: that requires an authenticated live session and cannot be faked locally.
 
@@ -364,4 +364,4 @@ No credentials were invented, no paid services were created, and nothing was dep
 
 - `npm run typecheck`, `npm run lint`, `npm test` (46/46), and `npm run build` all pass locally.
 - `git diff --check` is clean.
-- The UI restyle is local and uncommitted as of this note; push/deploy is pending confirmation.
+- The UI restyle was committed as `a14a5ef` and pushed to `main`; Netlify published it. Live HTML on `/`, `/signup`, `/login`, and `/setup` contains the new classes and no application-error markers.
