@@ -8,7 +8,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/embed-proto-html.mjs",
     "build": "next build",
+    "prebuild": "node scripts/embed-proto-html.mjs",
+    "embed:html": "node scripts/embed-proto-html.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

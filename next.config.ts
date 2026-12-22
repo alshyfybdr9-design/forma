@@ -3,16 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  async rewrites() {
-    return {
-      beforeFiles: [
-        { source: "/", destination: "/forma-studio/index.html" },
-        { source: "/studio", destination: "/forma-studio/studio.html" },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
   async headers() {
     return [
       {

@@ -13,7 +13,7 @@
 
 ## كيف تعمل
 
-- الصفحة الرئيسية `/` والاستوديو `/studio` يُخدمان مباشرة من هذا المجلد عبر `beforeFiles` rewrites في `next.config.ts`.
+- الصفحة الرئيسية `/` والاستوديو `/studio` يُخدمان من Route Handlers في `src/app/route.ts` و`src/app/studio/route.ts`، ويعيدان نسخة مضمّنة من `public/forma-studio/index.html` و`studio.html` (يولّدها `scripts/embed-proto-html.mjs` تلقائيًا قبل `build`/`dev`). سبب استخدام Route Handlers بدل rewrites هو أن استضافة Netlify لم تطبّق `beforeFiles` rewrite إلى ملف داخل `public/`، بينما تعمل Route Handlers على كل من `next start` وNetlify. ملفات الأصول تبقى كما هي في `public/forma-studio/assets/`.
 - `/studio` محمي عبر `src/proxy.ts`: غير المسجّل يُحوَّل إلى `/login?next=/studio`.
 - مشروع جديد من الهبوط: يُحفظ النص في `sessionStorage`، ثم بعد تسجيل الدخول يُنشأ المشروع ويتولّد الموقع بـ Gemini ويُحوَّل المستخدم إلى `/studio?project=<id>`.
 - الاستوديو: يجلب آخر مشروع للمستخدم تلقائيًا (أو المشروع المحدد في `?project=`)، ويعرض المعاينة من `/api/projects/[id]/preview` داخل `iframe` معزول (`sandbox`)، والمحادثة تُبَثّ عبر SSE.
