@@ -17,8 +17,8 @@ const MAX_CONTEXT_CHARS = 240_000;
 const MAX_TOKENS = 32_000;
 const TIMEOUT_MS = 10 * 60 * 1000;
 const ATTEMPT_TIMEOUT_MS = 2 * 60 * 1000;
-// Ordered by reliability. The lightweight Flash-Lite models answer quickly,
-// while the larger Flash models can stall for minutes before replying.
+const DEFAULT_MODEL = "gemini-flash-latest";
+// Fallback models used only if the configured model is slow or unavailable.
 const FALLBACK_MODELS = [
   "gemini-3.1-flash-lite",
   "gemini-flash-lite-latest",
@@ -182,11 +182,8 @@ export class GeminiProvider implements AIProvider {
   }
 
   private get models(): string[] {
-    const configured = this.model;
-    const preferred =
-      !configured || configured === "gemini-flash-latest"
-        ? FALLBACK_MODELS[0]
-        : configured;
+    const configured = this.model.trim();
+    const preferred = configured || DEFAULT_MODEL;
     return [preferred, ...FALLBACK_MODELS.filter((model) => model !== preferred)];
   }
 

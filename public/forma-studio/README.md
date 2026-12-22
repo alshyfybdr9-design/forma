@@ -22,6 +22,6 @@
 
 ## ملاحظات تشغيل
 
-- يتطلب `forma/.env.local` (أو متغيرات بيئة Netlify) مفاتيح Supabase و`GEMINI_API_KEY`؛ النموذج الافتراضي `gemini-3.1-flash-lite` مع سلسلة بدائل أسرع في `src/lib/ai/gemini.ts`.
+- يتطلب `forma/.env.local` (أو متغيرات بيئة Netlify) مفاتيح Supabase و`GEMINI_API_KEY`؛ النموذج الافتراضي `gemini-flash-latest` مع سلسلة بدائل تلقائية في `src/lib/ai/gemini.ts` إذا تأخر النموذج أو تعطّل.
 - لتشغيل محلي إنتاجي: `npm run build` ثم `npm run start` من مجلد `forma/`.
 - تفاصيل الاختبارات والحالة موثّقة في `forma/DEVELOPMENT_STATUS.md` القسم 13.
