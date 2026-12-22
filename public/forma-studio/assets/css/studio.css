@@ -769,6 +769,8 @@
   direction: ltr;
   overflow-wrap: anywhere;
 }
+.pub-url a { color: inherit; text-decoration: none; }
+.pub-url a:hover { color: var(--accent); text-decoration: underline; }
 .pub-url .icon { flex: none; width: 15px; height: 15px; color: var(--mint-strong); }
 .pub-actions {
   display: flex;

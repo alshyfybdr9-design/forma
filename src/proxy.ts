@@ -37,7 +37,9 @@ export async function proxy(request: NextRequest) {
 
   if (
     !user &&
-    (pathname.startsWith("/dashboard") || pathname === "/studio")
+    (pathname.startsWith("/dashboard") ||
+      pathname === "/studio" ||
+      pathname === "/start")
   ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

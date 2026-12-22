@@ -4,6 +4,7 @@ import { createProject } from "@/lib/projects/service";
 import { listProjects } from "@/lib/projects/repository";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { AppError } from "@/lib/errors";
+import { onboardingSchema } from "@/lib/onboarding";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +36,37 @@ export async function POST(request: Request) {
     });
 
     const body = await readJsonBody(request);
+    const useBrand = body.useBrand !== false;
+
+    if (body.onboarding !== undefined) {
+      const parsed = onboardingSchema.safeParse(body.onboarding);
+      if (!parsed.success) {
+        throw new AppError(
+          "INVALID_INPUT",
+          "Please check the onboarding answers and try again.",
+          400,
+          {
+            fields: parsed.error.issues.map((issue) => ({
+              path: issue.path.join("."),
+              message: issue.message,
+            })),
+          },
+        );
+      }
+      const project = await createProject({
+        supabase,
+        userId: user.id,
+        name: stringField(body, "name", 120),
+        onboarding: parsed.data,
+        useBrand,
+      });
+
+      return json(
+        { project: { id: project.id, name: project.name } },
+        { status: 201 },
+      );
+    }
+
     const prompt = stringField(body, "prompt", 2000);
     if (!prompt || prompt.length < 8) {
       throw new AppError(
@@ -49,7 +81,7 @@ export async function POST(request: Request) {
       userId: user.id,
       name: stringField(body, "name", 120),
       prompt,
-      useBrand: body.useBrand !== false,
+      useBrand,
     });
 
     return json(

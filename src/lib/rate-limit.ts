@@ -40,4 +40,5 @@ export const RATE_LIMITS = {
   publish: { limit: 20, windowSeconds: 60 * 10 },
   redesignAnalyze: { limit: 8, windowSeconds: 60 * 30 },
   redesignGenerate: { limit: 6, windowSeconds: 60 * 30 },
+  voice: { limit: 15, windowSeconds: 60 * 10 },
 } as const;

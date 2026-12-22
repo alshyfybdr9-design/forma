@@ -5,6 +5,13 @@ import { filesFromSnapshot } from "@/lib/files/validate";
 import type { SiteFile } from "@/lib/files/types";
 import type { Database, ProjectRow } from "@/lib/supabase/types";
 import {
+  composeOnboardingPrompt,
+  deriveOnboardingProjectName,
+  describeOnboarding,
+  onboardingSchema,
+  type OnboardingInput,
+} from "@/lib/onboarding";
+import {
   getConversation,
   getProject,
   getVersion,
@@ -49,10 +56,41 @@ export async function createProject(input: {
   supabase: Client;
   userId: string;
   name?: string;
-  prompt: string;
+  prompt?: string;
+  onboarding?: OnboardingInput;
   useBrand?: boolean;
 }): Promise<ProjectRow> {
-  const prompt = input.prompt.trim();
+  let prompt: string;
+  let defaultName: string;
+  let description: string;
+  let onboardingMetadata: Record<string, unknown> | null = null;
+
+  if (input.onboarding !== undefined) {
+    const parsed = onboardingSchema.safeParse(input.onboarding);
+    if (!parsed.success) {
+      throw new AppError(
+        "INVALID_INPUT",
+        "Please check the onboarding answers and try again.",
+        400,
+        {
+          fields: parsed.error.issues.map((issue) => ({
+            path: issue.path.join("."),
+            message: issue.message,
+          })),
+        },
+      );
+    }
+    const onboarding = parsed.data;
+    prompt = composeOnboardingPrompt(onboarding);
+    defaultName = deriveOnboardingProjectName(onboarding);
+    description = describeOnboarding(onboarding);
+    onboardingMetadata = onboarding as unknown as Record<string, unknown>;
+  } else {
+    prompt = (input.prompt ?? "").trim();
+    defaultName = deriveProjectName(prompt);
+    description = prompt.slice(0, 500);
+  }
+
   if (prompt.length < 8 || prompt.length > 2000) {
     throw new AppError(
       "INVALID_INPUT",
@@ -63,14 +101,14 @@ export async function createProject(input: {
 
   const name = input.name?.trim()
     ? normalizeProjectName(input.name)
-    : normalizeProjectName(deriveProjectName(prompt));
+    : normalizeProjectName(defaultName);
 
   const { data: project, error } = await input.supabase
     .from("projects")
     .insert({
       user_id: input.userId,
       name,
-      description: prompt.slice(0, 500),
+      description,
       status: "draft",
     })
     .select("*")
@@ -84,7 +122,13 @@ export async function createProject(input: {
       conversationId: conversation.id,
       role: "user",
       content: prompt,
-      metadata: { kind: "initial", useBrand: input.useBrand !== false },
+      metadata: onboardingMetadata
+        ? {
+            kind: "onboarding",
+            useBrand: input.useBrand !== false,
+            onboarding: onboardingMetadata,
+          }
+        : { kind: "initial", useBrand: input.useBrand !== false },
     });
   }
 

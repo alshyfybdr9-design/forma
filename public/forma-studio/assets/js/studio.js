@@ -67,6 +67,7 @@
   var pubBar = $("#pubBar");
   var pubBarWrap = $("#pubBarWrap");
   var pubUrl = $("#pubUrl");
+  var pubShare = $("#pubShare");
   var toastEl = $("#toast");
 
   /* ---------- Helpers ---------- */
@@ -76,6 +77,33 @@
     return String(value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
+  }
+
+  function absolutePublicUrl(url) {
+    var value = String(url || "").trim();
+    if (!value) return "";
+    return /^https?:\/\//i.test(value) ? value : "https://" + value;
+  }
+
+  function syncPublishedLinks(url) {
+    var value = String(url || "").trim();
+    if (!value && state && Sites.data[state.site]) value = Sites.data[state.site].url;
+    var full = absolutePublicUrl(value);
+    if (pubUrl) {
+      pubUrl.textContent = value;
+      if (pubUrl.tagName === "A") {
+        if (full) pubUrl.setAttribute("href", full);
+        else pubUrl.removeAttribute("href");
+      }
+    }
+    if (pubShare) {
+      if (full) {
+        pubShare.setAttribute("href", "https://wa.me/?text=" + encodeURIComponent("شوف موقعي: " + full));
+        pubShare.hidden = false;
+      } else {
+        pubShare.hidden = true;
+      }
+    }
   }
 
   function apiErrorMessage(error) {
@@ -214,7 +242,7 @@
     }
 
     if (urlEl) urlEl.textContent = site.url;
-    if (pubUrl) pubUrl.textContent = publishedUrl || site.url;
+    syncPublishedLinks(publishedUrl || site.url);
     if (nameInput && document.activeElement !== nameInput) nameInput.value = state.name;
     document.title = state.name + " — استوديو فورما";
 
@@ -893,7 +921,7 @@
     if (publishDialog) publishDialog.setAttribute("aria-labelledby", "pubDoneTitle");
     pubProgress.hidden = true;
     pubDone.hidden = false;
-    if (pubUrl) pubUrl.textContent = publishedUrl || Sites.data[state.site].url;
+    syncPublishedLinks(publishedUrl || Sites.data[state.site].url);
 
     var firstTime = !published;
     if (firstTime) {
