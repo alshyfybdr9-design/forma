@@ -11,6 +11,20 @@ function clean(value: string | undefined): string | null {
   return trimmed ? trimmed : null;
 }
 
+const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
+
+/**
+ * The Netlify environment still pins GEMINI_MODEL=gemini-flash-latest from the
+ * previous setup. Treat that legacy alias (and an empty value) as the new
+ * default so deployments pick up gemini-3.8-flash without changing Netlify env.
+ */
+export function getGeminiModel(): string {
+  const configured = clean(process.env.GEMINI_MODEL);
+  return !configured || configured === "gemini-flash-latest"
+    ? DEFAULT_GEMINI_MODEL
+    : configured;
+}
+
 export function getSupabaseConfig(): SupabaseConfig | null {
   const url = clean(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const anonKey = clean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -69,7 +83,7 @@ export function getGeminiConfig(): { apiKey: string; model: string } | null {
   if (!apiKey) return null;
   return {
     apiKey,
-    model: clean(process.env.GEMINI_MODEL) || "gemini-flash-latest",
+    model: getGeminiModel(),
   };
 }
 
@@ -119,7 +133,7 @@ export function getConfigurationStatus(): ConfigurationStatus {
   const geminiKey = Boolean(clean(process.env.GEMINI_API_KEY));
   const model =
     provider === "gemini"
-      ? clean(process.env.GEMINI_MODEL) || "gemini-flash-latest"
+      ? getGeminiModel()
       : clean(process.env.ANTHROPIC_MODEL) || "claude-sonnet-4-5";
   return {
     supabaseUrl: Boolean(clean(process.env.NEXT_PUBLIC_SUPABASE_URL)),

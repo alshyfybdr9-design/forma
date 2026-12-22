@@ -421,3 +421,10 @@ No credentials were invented, no paid services were created, and nothing was dep
 - `src/lib/ai/gemini.ts` no longer remaps `gemini-flash-latest` to `gemini-3.1-flash-lite`; the configured model (or `DEFAULT_MODEL = "gemini-flash-latest"` when unset) is now tried first. The existing fallback chain (`gemini-3.1-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash`, `gemini-3.8-flash`) and per-attempt timeout remain as a safety net if the primary model is slow or unavailable.
 - Direct API probe on 2026-12-22: `gemini-flash-latest` did not reply to a minimal request within 45 s, while `gemini-3.1-flash-lite` replied in 0.4 s. Netlify's `GEMINI_MODEL` was already `gemini-flash-latest`, so deploying this change makes the live site try that model first and fall back automatically if needed.
 - Re-ran `npm run typecheck`, `npm run lint` (0 errors), `npm test` (46/46), and `npm run build`; all pass.
+
+### 13.7 Switch primary model to Gemini 3.8 Flash (2026-12-23)
+
+- Per the user's request, the primary model is now `gemini-3.8-flash`. Updated `src/lib/env.ts`, `src/lib/ai/gemini.ts` (`DEFAULT_MODEL`), `.env.local`, `.env.example`, the setup snippet, and `public/forma-studio/README.md`.
+- Netlify still has `GEMINI_MODEL=gemini-flash-latest` pinned in its environment, which cannot be edited from this workspace. `getGeminiModel()` in `env.ts` therefore maps both an empty value and the legacy `gemini-flash-latest` alias to `gemini-3.8-flash`; any other explicit `GEMINI_MODEL` value is still respected. Both `getGeminiConfig()` and `getConfigurationStatus()` use this helper so the runtime and `/api/setup/status` agree.
+- The fallback chain (`gemini-3.1-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash`) remains in `gemini.ts` as a safety net if `gemini-3.8-flash` is slow or unavailable.
+- `npm run typecheck`, `npm run lint` (0 errors), `npm test` (46/46), and `npm run build` pass.

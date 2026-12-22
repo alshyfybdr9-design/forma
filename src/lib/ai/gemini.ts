@@ -17,7 +17,7 @@ const MAX_CONTEXT_CHARS = 240_000;
 const MAX_TOKENS = 32_000;
 const TIMEOUT_MS = 10 * 60 * 1000;
 const ATTEMPT_TIMEOUT_MS = 2 * 60 * 1000;
-const DEFAULT_MODEL = "gemini-flash-latest";
+const DEFAULT_MODEL = "gemini-3.8-flash";
 // Fallback models used only if the configured model is slow or unavailable.
 const FALLBACK_MODELS = [
   "gemini-3.1-flash-lite",
