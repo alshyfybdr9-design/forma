@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موقع رَشفة — استوديو فورما</title>
+  <meta name="description" content="استوديو فورما التجريبي: اطلب أي تعديل على موقعك بلغتك، وشاهده يتغيّر مباشرة، ثم انشر برابط جاهز.">
+  <meta name="theme-color" content="#f7f6ff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='13' fill='%235B4BFF'/%3E%3Cpath d='M16 31V13a2 2 0 0 1 2-2h12v6h-8v4h7v6h-7v6h-6Z' fill='white'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFD447'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/forma-studio/assets/css/styles.css">
+  <link rel="stylesheet" href="/forma-studio/assets/css/preview.css">
+  <link rel="stylesheet" href="/forma-studio/assets/css/studio.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="studio-body">
+
+<a class="skip-link" href="#chatInput">تجاوز إلى المحادثة</a>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.9 5.5 3.9 8.5 9.5 9.5-5.6 1-8.6 4-9.5 9.5C11.1 16 8.1 13 2.5 12 8.1 11 11.1 8 12 2.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.8-.8.8-2.2 0-3a2.1 2.1 0 0 0-3 0Z"/><path d="m12 15-3-3c1.4-5 5.5-9 11-9 0 5.5-4 9.6-9 11Z"/><path d="M9 12H4s.7-3.2 2-4c1.4-.9 4 0 4 0M12 15v5s3.2-.7 4-2c.9-1.4 0-4 0-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.2A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.5 6.7C3.7 8.5 2 12 2 12s3.6 7 10 7c1.5 0 2.9-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L7 22l-5-5L15 4Z"/><path d="m13 6 5 5M6 3v3M4.5 4.5h3M19 14v4M17 16h4"/></symbol>
+  <symbol id="i-mascot" viewBox="0 0 48 48">
+    <path d="M24 4.5c2.1 10.4 8.6 16.9 19 19-10.4 2.1-16.9 8.6-19 19-2.1-10.4-8.6-16.9-19-19 10.4-2.1 16.9-8.6 19-19Z" fill="#FF7A45"/>
+    <circle cx="19" cy="22.5" r="1.8" fill="#2A1B12"/>
+    <circle cx="29" cy="22.5" r="1.8" fill="#2A1B12"/>
+    <path d="M21 27c1.7 1.8 4.3 1.8 6 0" fill="none" stroke="#2A1B12" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="15.6" cy="26.2" r="1.5" fill="#FFB08A" opacity=".9"/>
+    <circle cx="32.4" cy="26.2" r="1.5" fill="#FFB08A" opacity=".9"/>
+  </symbol>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<header class="studio-top">
+  <div class="top-start">
+    <a class="brand studio-brand" href="/" aria-label="فورما — العودة إلى الصفحة الرئيسية">
+      <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="14" fill="#5B4BFF"/>
+        <path d="M16 31V13a2 2 0 0 1 2-2h12v6h-8v4h7v6h-7v6h-6Z" fill="#fff"/>
+        <circle cx="32" cy="32" r="4" fill="#FFD447"/>
+      </svg>
+      <span class="brand-word">forma</span>
+    </a>
+
+    <span class="top-divider" aria-hidden="true"></span>
+
+    <div class="project-chip">
+      <span class="project-mascot" aria-hidden="true"><svg><use href="#i-mascot"/></svg></span>
+      <label class="sr-only" for="projectName">اسم المشروع</label>
+      <input class="project-name" id="projectName" type="text" value="موقع رَشفة" maxlength="40" spellcheck="false" autocomplete="off" title="اضغط لتغيير اسم المشروع">
+      <span class="status-badge is-draft" id="publishBadge">مسودة</span>
+    </div>
+  </div>
+
+  <div class="top-end">
+    <div class="tpl-wrap">
+      <button class="tool-btn" id="tplBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tplMenu">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span>القوالب</span>
+        <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="tpl-menu" id="tplMenu" role="menu" aria-label="اختيار قالب" hidden>
+        <p class="tpl-menu-title">ابدأ من قالب جاهز</p>
+        <button class="tpl-opt" type="button" role="menuitem" data-tpl="rashfa">
+          <span class="tpl-opt-dots" aria-hidden="true"><i style="background:#b85c38"></i><i style="background:#f4eadf"></i><i style="background:#2a1a12"></i></span>
+          <span class="tpl-opt-text"><b>رَشفة</b><small>مقهى مختص</small></span>
+          <svg class="icon tpl-opt-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="tpl-opt" type="button" role="menuitem" data-tpl="abaq">
+          <span class="tpl-opt-dots" aria-hidden="true"><i style="background:#d9b36c"></i><i style="background:#4a2f38"></i><i style="background:#171017"></i></span>
+          <span class="tpl-opt-text"><b>عَبق</b><small>متجر عطور</small></span>
+          <svg class="icon tpl-opt-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="tpl-opt" type="button" role="menuitem" data-tpl="ibtisama">
+          <span class="tpl-opt-dots" aria-hidden="true"><i style="background:#1f7ae0"></i><i style="background:#bfe0ff"></i><i style="background:#0f2a44"></i></span>
+          <span class="tpl-opt-text"><b>ابتسامة</b><small>عيادة أسنان</small></span>
+          <svg class="icon tpl-opt-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="tpl-opt" type="button" role="menuitem" data-tpl="tavola">
+          <span class="tpl-opt-dots" aria-hidden="true"><i style="background:#c94a2e"></i><i style="background:#e8b45a"></i><i style="background:#22372b"></i></span>
+          <span class="tpl-opt-text"><b>تافولا</b><small>مطعم إيطالي</small></span>
+          <svg class="icon tpl-opt-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="tpl-opt" type="button" role="menuitem" data-tpl="lina">
+          <span class="tpl-opt-dots" aria-hidden="true"><i style="background:#ffd447"></i><i style="background:#8a7dff"></i><i style="background:#5b4bff"></i></span>
+          <span class="tpl-opt-text"><b>لينا</b><small>معرض أعمال</small></span>
+          <svg class="icon tpl-opt-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="tpl-opt" type="button" role="menuitem" data-tpl="sukna">
+          <span class="tpl-opt-dots" aria-hidden="true"><i style="background:#c69a56"></i><i style="background:#e2dccf"></i><i style="background:#0c2236"></i></span>
+          <span class="tpl-opt-text"><b>سُكنى</b><small>عقارات</small></span>
+          <svg class="icon tpl-opt-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="history-tools" role="group" aria-label="تراجع وإعادة">
+      <button class="icon-btn" id="undoBtn" type="button" aria-label="تراجع" title="تراجع (Ctrl+Z)" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>
+      </button>
+      <button class="icon-btn" id="redoBtn" type="button" aria-label="إعادة" title="إعادة (Ctrl+Shift+Z)" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg>
+      </button>
+    </div>
+
+    <button class="btn btn-primary btn-sm publish-btn" id="publishBtn" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg>
+      <span class="pub-full">نشر الموقع</span><span class="pub-short">نشر</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ WORKSPACE ============ -->
+<main class="studio-main">
+
+  <!-- Chat / assistant -->
+  <aside class="studio-chat" aria-label="مساعد فورما">
+    <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-mascot"/></svg></span>
+      <div class="chat-title">
+        <h1>مساعد فورما</h1>
+        <p><i class="online-dot" aria-hidden="true"></i> متصل — يعدّل موقعك مباشرة</p>
+      </div>
+      <button class="icon-btn" id="chatReset" type="button" aria-label="محادثة جديدة" title="محادثة جديدة">
+        <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+    </header>
+
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
+
+    <div class="chat-suggest" id="chatSuggest" role="group" aria-label="اقتراحات سريعة">
+      <button class="suggest-chip" type="button" data-say="أضف زر واتساب">💬 أضف زر واتساب</button>
+      <button class="suggest-chip" type="button" data-say="ألوان أفتح">🎨 ألوان أفتح</button>
+      <button class="suggest-chip" type="button" data-say="أضف شريط عرض">🏷️ شريط عرض</button>
+      <button class="suggest-chip" type="button" data-say="بدّل إلى عطور">🔄 بدّل إلى عطور</button>
+      <button class="suggest-chip" type="button" data-say="استعادة الأصل">↺ استعادة الأصل</button>
+    </div>
+
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <label class="sr-only" for="chatInput">اكتب طلبك لمساعد فورما</label>
+      <input class="chat-input" id="chatInput" type="text" name="prompt" placeholder="اطلب أي تعديل… مثال: أضف زر واتساب" maxlength="220" enterkeyhint="send">
+      <button class="chat-send" id="chatSend" type="submit" aria-label="إرسال الطلب">
+        <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+      </button>
+    </form>
+    <p class="chat-foot">نموذج تجريبي — كل التعديلات تُطبَّق على المعاينة مباشرة.</p>
+  </aside>
+
+  <!-- Live preview -->
+  <section class="studio-preview" id="previewPanel" aria-label="معاينة الموقع المباشرة">
+    <div class="preview-bar">
+      <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="url-pill">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span id="studioUrl">rashfa.forma.site</span>
+      </div>
+      <span class="live-pill" id="studioLive"><i class="live-dot" aria-hidden="true"></i> معاينة حية</span>
+      <div class="preview-tools">
+        <button class="icon-btn" id="expandBtn" type="button" aria-label="تكبير المعاينة" aria-pressed="false" title="تكبير المعاينة">
+          <svg class="icon icon-expand" aria-hidden="true"><use href="#i-expand"/></svg>
+          <svg class="icon icon-shrink" aria-hidden="true"><use href="#i-minimize"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-canvas">
+      <div class="preview-zoom">
+        <div class="studio-screen" id="studioScreen">
+          <div class="pv-stage" id="studioStage" data-preview="rashfa" data-eager></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-foot">
+      <div class="foot-head">
+        <b><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> أقسام الصفحة</b>
+        <span>اضغط على أي قسم لإظهاره أو إخفائه</span>
+      </div>
+      <div class="sec-pills" id="secPills" role="group" aria-label="إظهار وإخفاء أقسام الصفحة">
+        <button class="sec-pill is-on" type="button" data-section="hero" aria-pressed="true">
+          <svg class="icon eye" aria-hidden="true"><use href="#i-eye"/></svg>
+          <svg class="icon eye-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <span>الواجهة الرئيسية</span>
+        </button>
+        <button class="sec-pill is-on" type="button" data-section="strip" aria-pressed="true">
+          <svg class="icon eye" aria-hidden="true"><use href="#i-eye"/></svg>
+          <svg class="icon eye-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <span>شريط المميزات</span>
+        </button>
+        <button class="sec-pill is-on" type="button" data-section="sub" aria-pressed="true">
+          <svg class="icon eye" aria-hidden="true"><use href="#i-eye"/></svg>
+          <svg class="icon eye-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <span>المحتوى التعريفي</span>
+        </button>
+        <button class="sec-pill is-on" type="button" data-section="extra" aria-pressed="true">
+          <svg class="icon eye" aria-hidden="true"><use href="#i-eye"/></svg>
+          <svg class="icon eye-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <span>قسم إضافي</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="expand-backdrop" id="expandBackdrop" hidden></div>
+
+<!-- ============ PUBLISH DIALOG ============ -->
+<dialog class="pub-dialog" id="publishDialog" aria-labelledby="pubTitle">
+  <div class="pub-inner">
+    <button class="icon-btn pub-close" id="pubClose" type="button" aria-label="إغلاق نافذة النشر">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <!-- Progress state -->
+    <div class="pub-progress" id="pubProgress">
+      <span class="pub-orb" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-mascot"/></svg></span>
+      <h2 id="pubTitle">ننشر موقعك الآن…</h2>
+      <p id="pubStatus" aria-live="polite">نرتّب ملفات الموقع</p>
+      <div class="pub-bar" id="pubBarWrap" role="progressbar" aria-label="تقدّم النشر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i id="pubBar"></i>
+      </div>
+      <div class="pub-steps" aria-hidden="true">
+        <span data-step="0">الملفات</span>
+        <span data-step="1">الصور</span>
+        <span data-step="2">الرابط</span>
+      </div>
+    </div>
+
+    <!-- Done state -->
+    <div class="pub-done" id="pubDone" hidden>
+      <span class="pub-check" aria-hidden="true">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+      </span>
+      <span class="eyebrow eyebrow-mint">تم النشر</span>
+      <h2 id="pubDoneTitle">موقعك صار جاهزًا 🎉</h2>
+      <p>شارك الرابط مع عملائك، وأي تعديل تجيبه من الاستوديو ينتشر مباشرة.</p>
+      <div class="pub-url">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span id="pubUrl">rashfa.forma.site</span>
+      </div>
+      <div class="pub-actions">
+        <button class="btn btn-primary" id="pubCopy" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span id="pubCopyText">انسخ الرابط</span>
+        </button>
+        <button class="btn btn-ghost" id="pubBack" type="button">العودة للاستوديو</button>
+      </div>
+      <p class="pub-note">رابط تجريبي ضمن نموذج الاستوديو</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/forma-studio/assets/js/forma-api.js" defer></script>
+<script src="/forma-studio/assets/js/sites.js" defer></script>
+<script src="/forma-studio/assets/js/studio.js" defer></script>
+</body>
+</html>

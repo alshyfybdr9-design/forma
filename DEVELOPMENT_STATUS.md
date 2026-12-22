@@ -365,3 +365,45 @@ No credentials were invented, no paid services were created, and nothing was dep
 - `npm run typecheck`, `npm run lint`, `npm test` (46/46), and `npm run build` all pass locally.
 - `git diff --check` is clean.
 - The UI restyle was committed as `a14a5ef` and pushed to `main`; Netlify published it. Live HTML on `/`, `/signup`, `/login`, and `/setup` contains the new classes and no application-error markers.
+
+---
+
+## 13. Exact prototype copy with real backend (2026-12-19, local only)
+
+### 13.1 Scope decision
+
+- The user rejected the style-only port as an answer and chose **exact prototype copy**: the landing and studio must look like `forma-studio/` pixel-for-pixel, including the six template names, images, collage, order, and Tavola example.
+- Extra product features (variations, screenshots, brand, review, full dashboard) remain in the codebase but are intentionally not exposed in the exact prototype UI.
+- Nothing in this section has been pushed or deployed. The live site still serves the previously approved `a14a5ef` restyle. A fresh approval is required before push/deploy.
+
+### 13.2 Implementation
+
+- Copied `forma-studio/index.html`, `studio.html`, CSS, fonts, images, and `sites.js` unchanged into `public/forma-studio/`; only asset URLs were made absolute (`/forma-studio/assets/...`) and navigation links point to `/studio` or `/`.
+- Added `beforeFiles` rewrites in `next.config.ts` for `/` and `/studio` so the static prototype files are served before the existing React pages. The React pages and dashboard remain reachable at their original routes.
+- Added `GET /api/session` using `getAuthContext()`; `GET /api/projects` (list) and `GET /api/projects/[id]` (bundle including versions) were added as read APIs for the static studio.
+- `src/proxy.ts` now redirects unauthenticated `/studio` to `/login?next=/studio`, and authenticated `/login?next=...` honors a safe internal `next` instead of always forcing `/dashboard`.
+- Added `public/forma-studio/assets/js/forma-api.js`: same-origin adapter for session, create/list/get project, rename, chat SSE (status/done/error), preview, publish, and version restore.
+- Replaced demo actions in `app.js`: hero build creates a real project and streams initial Gemini generation, then redirects to `/studio?project=<id>`; edit chips call the real chat endpoint. Template filters, FAQ, pricing toggle, and the six static previews remain exactly as in the prototype.
+- Replaced demo actions in `studio.js`: real chat/generation/edits, real preview refresh in a sandboxed iframe (no innerHTML injection of generated HTML), real publish with canonical URL, real project rename, and real undo/redo through project versions. Template switching and section toggles issue real chat edits while keeping the prototype DOM and labels.
+- Static template previews remain local prototype data; generated projects use the server-built preview from `/api/projects/[id]/preview`.
+
+### 13.3 Verification
+
+- `node --check` passes for `sites.js`, `forma-api.js`, `app.js`, and `studio.js`.
+- `npm run typecheck`, `npm run lint` (0 errors), `npm test` (46/46), and `npm run build` all pass locally.
+- Local production smoke test on port 4310: `/` returns 200 with the prototype hero markup, `/forma-studio/assets/css/styles.css` returns 200, `/studio` returns 307 to `/login?next=%2Fstudio`, `/api/session` returns `{"authenticated":false,"user":null}`, and `/api/projects` returns 401 without a session.
+- Remaining before deploy: authenticated end-to-end generation/edit/publish smoke test, then commit + fresh user approval for push and Netlify deploy.
+
+### 13.4 Real-backend end-to-end verification (2026-12-22, local only)
+
+- **Gemini reliability:** `src/lib/ai/gemini.ts` now gives each model its own attempt window (2 min per model, 10 min overall) and falls through to the next model on slow, overloaded, or malformed output instead of hanging on one request. Model order is `gemini-3.1-flash-lite` → `gemini-flash-lite-latest` → `gemini-3.5-flash` → `gemini-3.8-flash`; `gemini-flash-latest` is remapped to the first fallback, and the default in `env.ts` / `.env.local` is `gemini-3.1-flash-lite`. Observed generation/edit times: 14–31 s.
+- **Prototype wiring polish (no markup or CSS changes):** Arabic error mappings for `INVALID_INPUT`, `ALREADY_RUNNING`, `AI_INVALID_OUTPUT`, `FILE_VALIDATION_FAILED`; template switching and section pills update local UI state (active template, pill on/off) only after the backend edit succeeds; section prompts describe each section explicitly.
+- **Headless Chrome (CDP) authenticated E2E** against `next start -p 3000` with a temporary Supabase user (created via admin API, deleted after):
+  - Landing `/` rendered the prototype hero dock. Submitting a prompt while logged out saved the draft and redirected to `/login?next=/studio`; after login, `/studio` picked up the draft, generated a real site (31 s), and redirected to `/studio?project=<id>` with a sandboxed preview iframe.
+  - Studio chat edit (`أضف زر واتساب عائم...`) took 15 s and refreshed the preview from 4,695 to 6,679 chars with the WhatsApp button. Publish returned `https://forma.busna1.com/s/<slug>` and the page was reachable (HTTP 200).
+  - Undo restored the first version and redo restored the edited version (~5 s each), both refreshing the preview.
+  - Project rename persisted via `PATCH /api/projects/[id]`; `/studio` without a query auto-opened the most recent project, and a full reload restored the preview, chat history, and local UI state.
+  - Template menu switch (`عَبق`) completed in 14 s; hiding a section via its pill completed in 17 s and removed the target section from the preview.
+  - Browser console: 0 errors. `node --check` passes for all four prototype scripts; `npm run typecheck`, `npm run lint` (0 errors), `npm test` (46/46), and `npm run build` pass.
+  - The temporary user, project, versions, files, publication, and published URL were deleted afterwards (`/s/<slug>` returns 404).
+- **Remaining before deploy:** commit the uncommitted changes in `forma/`, push to `origin`, and let Netlify rebuild/deploy (no Netlify credentials in this environment). `GEMINI_MODEL=gemini-3.1-flash-lite` is recommended in Netlify; leaving `gemini-flash-latest` still resolves to the same fallback. The live site `forma.busna1.com` still serves the previous React app until this deploy happens.

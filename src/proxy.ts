@@ -35,7 +35,10 @@ export async function proxy(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  if (!user && pathname.startsWith("/dashboard")) {
+  if (
+    !user &&
+    (pathname.startsWith("/dashboard") || pathname === "/studio")
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = "";
@@ -45,8 +48,11 @@ export async function proxy(request: NextRequest) {
 
   if (user && (pathname === "/login" || pathname === "/signup")) {
     const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    url.search = "";
+    const next = request.nextUrl.searchParams.get("next");
+    const destination = safeNextPath(next ?? "/dashboard");
+    const question = destination.indexOf("?");
+    url.pathname = question >= 0 ? destination.slice(0, question) : destination;
+    url.search = question >= 0 ? destination.slice(question) : "";
     return NextResponse.redirect(url);
   }
 

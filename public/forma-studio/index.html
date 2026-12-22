@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فورما — ابنِ موقعك بالمحادثة، بدون كود</title>
+  <meta name="description" content="فورما مساعدك العربي لبناء المواقع والتطبيقات بالمحادثة. احكِ فكرتك، شاهد التصميم مباشرة، عدّل بكلمة، وانشر بضغطة — بدون كود.">
+  <meta name="theme-color" content="#f7f6ff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:title" content="فورما — ابنِ موقعك بالمحادثة">
+  <meta property="og:description" content="فورما يفهمك بالعربي، ويبني موقعك أو تطبيقك، ويعدّله قدامك بالمحادثة. بدون كود، وبدون تعقيد.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='13' fill='%235B4BFF'/%3E%3Cpath d='M16 31V13a2 2 0 0 1 2-2h12v6h-8v4h7v6h-7v6h-6Z' fill='white'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFD447'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/forma-studio/assets/css/styles.css">
+  <link rel="stylesheet" href="/forma-studio/assets/css/preview.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.9 5.5 3.9 8.5 9.5 9.5-5.6 1-8.6 4-9.5 9.5C11.1 16 8.1 13 2.5 12 8.1 11 11.1 8 12 2.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.8-.8.8-2.2 0-3a2.1 2.1 0 0 0-3 0Z"/><path d="m12 15-3-3c1.4-5 5.5-9 11-9 0 5.5-4 9.6-9 11Z"/><path d="M9 12H4s.7-3.2 2-4c1.4-.9 4 0 4 0M12 15v5s3.2-.7 4-2c.9-1.4 0-4 0-4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.7 9.7 0 0 1-3.8-.8L3 21l1.7-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.5-1.7c1.7.9 3.6 1.4 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.6-8.4ZM12.2 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 0 1-1.5-5.3c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.5 9.9-9.9 9.9Zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6 9v10M6 5v.01M11 19v-6a3 3 0 0 1 6 0v6M11 9v10"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol>
+  <symbol id="i-mascot" viewBox="0 0 48 48">
+    <path d="M24 4.5c2.1 10.4 8.6 16.9 19 19-10.4 2.1-16.9 8.6-19 19-2.1-10.4-8.6-16.9-19-19 10.4-2.1 16.9-8.6 19-19Z" fill="#FF7A45"/>
+    <circle cx="19" cy="22.5" r="1.8" fill="#2A1B12"/>
+    <circle cx="29" cy="22.5" r="1.8" fill="#2A1B12"/>
+    <path d="M21 27c1.7 1.8 4.3 1.8 6 0" fill="none" stroke="#2A1B12" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="15.6" cy="26.2" r="1.5" fill="#FFB08A" opacity=".9"/>
+    <circle cx="32.4" cy="26.2" r="1.5" fill="#FFB08A" opacity=".9"/>
+  </symbol>
+</svg>
+
+<div class="announce">
+  <div class="container announce-inner">
+    <span class="announce-new">جديد</span>
+    <span>فورما الآن مجانية بالكامل خلال الفترة التجريبية</span>
+    <a href="/studio">جرّبها الآن <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="فورما — الصفحة الرئيسية">
+      <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="14" fill="#5B4BFF"/>
+        <path d="M16 31V13a2 2 0 0 1 2-2h12v6h-8v4h7v6h-7v6h-6Z" fill="#fff"/>
+        <circle cx="32" cy="32" r="4" fill="#FFD447"/>
+      </svg>
+      <span class="brand-word">forma</span>
+    </a>
+
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="#features">المميزات</a>
+      <a href="#how">كيف يعمل</a>
+      <a href="#templates">القوالب</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="login-link" href="/studio">تسجيل الدخول</a>
+      <a class="btn btn-primary btn-sm" href="/studio">ابدأ مجانًا <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="فتح القائمة">
+        <svg class="icon menu-open-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon menu-close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav class="mobile-nav" aria-label="التنقل في الجوال">
+      <a href="#features">المميزات</a>
+      <a href="#how">كيف يعمل</a>
+      <a href="#templates">القوالب</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="mobile-actions">
+      <a class="btn btn-ghost" href="/studio">تسجيل الدخول</a>
+      <a class="btn btn-primary" href="/studio">ابدأ مجانًا <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="build">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+      <span class="dot-field"></span>
+      <span class="hero-star star-a">✦</span>
+      <span class="hero-star star-b">✦</span>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="hero-badge">
+          <span class="badge-mascot"><svg aria-hidden="true"><use href="#i-mascot"/></svg></span>
+          مساعدك الذكي لبناء المواقع والتطبيقات
+          <span class="badge-spark">✦</span>
+        </span>
+
+        <h1 class="hero-title">
+          احكِ فكرتك…<br>
+          والباقي على <span class="hl">فورما<span class="hl-line" aria-hidden="true"><svg viewBox="0 0 180 14" preserveAspectRatio="none"><path d="M3 9.5C50 3.5 119 2.5 177 7.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></span>.
+        </h1>
+
+        <p class="hero-lead">
+          فورما يفهمك بالعربي، ويصمّم ويبني موقعك أو تطبيقك، ويعدّله قدامك بالمحادثة.
+          <strong>بدون كود، وبدون تعقيد.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/studio">
+            ابدأ موقعك مجانًا
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#how">
+            <span class="play-dot"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+            شاهد كيف يعمل
+          </a>
+        </div>
+
+        <ul class="hero-checks" aria-label="مميزات البدء">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> بدون بطاقة ائتمان</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> يفهم العربية</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> انشر بضغطة</li>
+        </ul>
+
+        <div class="hero-social">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="av av-1">ن</span>
+            <span class="av av-2">ع</span>
+            <span class="av av-3">ر</span>
+            <span class="av av-plus">+</span>
+          </div>
+          <div class="hero-social-copy">
+            <div class="stars"><span aria-hidden="true">★★★★★</span> <b>4.9</b></div>
+            <p>أكثر من 12,000 صانع عربي يبنون مع فورما</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.12s">
+        <span class="float-chip float-yellow" aria-hidden="true">✦ بدون كود</span>
+        <span class="float-chip float-white" aria-hidden="true"><i class="live-dot"></i> يتكلّم عربي</span>
+
+        <div class="showcase">
+          <div class="showcase-bar">
+            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="url-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="heroUrl">rashfa.forma.site</span></div>
+            <span class="live-pill" id="heroLive"><i class="live-dot"></i> معاينة حية</span>
+          </div>
+          <div class="showcase-screen" id="heroScreen">
+            <div class="pv-stage" id="heroStage" aria-hidden="true"></div>
+
+            <div class="gen-overlay" id="genOverlay" hidden>
+              <div class="gen-card">
+                <span class="gen-mascot"><svg aria-hidden="true"><use href="#i-mascot"/></svg></span>
+                <h3>فورما يبني موقعك…</h3>
+                <p id="genStatus">أرتّب الأقسام والمحتوى…</p>
+                <div class="gen-progress" role="progressbar" aria-label="تقدم البناء" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="genProgress"><span id="genBar"></span></div>
+                <small>ثوانٍ وتشوف النتيجة قدامك</small>
+              </div>
+            </div>
+
+            <div class="build-toast" id="buildToast" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>تم البناء بنجاح</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="hero-dock" id="heroDock" novalidate>
+          <div class="dock-main">
+            <span class="bot-avatar"><svg aria-hidden="true"><use href="#i-mascot"/></svg></span>
+            <input class="dock-input" id="heroPrompt" type="text" autocomplete="off" maxlength="180" placeholder="اكتب فكرتك… مثال: موقع لمقهى مختص باسم «رَشفة»" aria-label="اكتب فكرة موقعك">
+            <button class="btn btn-primary dock-btn" id="heroBuildBtn" type="submit">
+              <span id="heroBtnText">ابنِ الموقع</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+            </button>
+          </div>
+          <div class="dock-meta">
+            <div class="dock-chips" id="heroChips" aria-label="أفكار وتعديلات سريعة">
+              <button class="chip" type="button" data-idea="rashfa">☕ مقهى مختص</button>
+              <button class="chip" type="button" data-idea="abaq">✨ متجر عطور</button>
+              <button class="chip" type="button" data-idea="ibtisama">🦷 عيادة أسنان</button>
+              <button class="chip" type="button" data-idea="lina">🎨 معرض أعمال</button>
+            </div>
+            <span class="dock-status" id="dockStatus" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> جاهز يبني معك</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>مطاعم ومقاهي</span><i>✦</i><span>متاجر إلكترونية</span><i>✦</i><span>عيادات ومراكز</span><i>✦</i><span>عقارات</span><i>✦</i><span>معارض أعمال</span><i>✦</i><span>شركات ناشئة</span><i>✦</i><span>مدرّبون</span><i>✦</i><span>فعاليّات</span><i>✦</i><span>تطبيقات ويب</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>مطاعم ومقاهي</span><i>✦</i><span>متاجر إلكترونية</span><i>✦</i><span>عيادات ومراكز</span><i>✦</i><span>عقارات</span><i>✦</i><span>معارض أعمال</span><i>✦</i><span>شركات ناشئة</span><i>✦</i><span>مدرّبون</span><i>✦</i><span>فعاليّات</span><i>✦</i><span>تطبيقات ويب</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FEATURES / BENTO ============ -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow eyebrow-orange">لماذا فورما؟</span>
+        <h2 class="section-title">أدوات تخاطب المبرمجين.<br>فورما تخاطب <span class="marker">أنت</span>.</h2>
+        <p class="section-sub">كل شيء صُمم عشان يبدأ معك من الصفر — بدون مصطلحات، وبدون خطوات مخفية.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card bento-a reveal">
+          <div class="bento-copy">
+            <span class="bento-tag">للمبتدئين أولًا</span>
+            <h3>ما تعرف وش تكتب؟<br>فورما يسألك.</h3>
+            <p>ابدأ بجملة بسيطة مثل «أبغى موقع لمشروعي». فورما يقترح الأقسام والأفكار، ويحوّل إجاباتك إلى موقع كامل.</p>
+          </div>
+          <div class="mini-chat" aria-hidden="true">
+            <div class="mc-row mc-ai">
+              <span class="mc-avatar"><svg><use href="#i-mascot"/></svg></span>
+              <div class="mc-bubble">حلو! وش تحب يزورك الزبون أكثر؟</div>
+            </div>
+            <div class="mc-suggestions">
+              <span>المنيو</span><span class="active">حجز طاولة</span><span>واتساب</span>
+            </div>
+            <div class="mc-row mc-user">
+              <div class="mc-bubble">المنيو وزر واتساب</div>
+            </div>
+            <div class="mc-row mc-ai">
+              <span class="mc-avatar"><svg><use href="#i-mascot"/></svg></span>
+              <div class="mc-bubble">تمام، بدأت أبني ✨</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card bento-b reveal" style="--d:.06s">
+          <div class="bento-copy">
+            <span class="bento-tag bento-tag-dark">تعديل فوري</span>
+            <h3>عدّل بالمحادثة…<br>زي ما تكلّم صاحبك.</h3>
+            <p>قل «خلّ الألوان أدفأ» أو «أضف زر واتساب»، وشوف التعديل قدامك في ثوانٍ.</p>
+          </div>
+          <div class="edit-mock" aria-hidden="true">
+            <div class="edit-bubble">خلّ اللون أدفأ وأضف زر واتساب</div>
+            <div class="edit-reply"><svg class="icon"><use href="#i-spark"/></svg> تم التعديل ✨</div>
+            <div class="edit-palette" role="group" aria-label="تجربة تغيير الألوان">
+              <button class="swatch is-active" type="button" style="--sw:#C96F4A" data-accent="#C96F4A" aria-label="لون ترابي"></button>
+              <button class="swatch" type="button" style="--sw:#5B4BFF" data-accent="#5B4BFF" aria-label="لون بنفسجي"></button>
+              <button class="swatch" type="button" style="--sw:#1F8A70" data-accent="#1F8A70" aria-label="لون أخضر"></button>
+              <button class="swatch" type="button" style="--sw:#FFD447" data-accent="#FFD447" aria-label="لون أصفر"></button>
+            </div>
+            <div class="edit-canvas">
+              <span class="ec-line ec-line-lg"></span>
+              <span class="ec-line"></span>
+              <span class="ec-pill"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card bento-c reveal">
+          <div class="devices-art" aria-hidden="true">
+            <div class="device-laptop"><span></span><span></span><span></span></div>
+            <div class="device-phone"><i></i><b></b><b></b><b></b></div>
+          </div>
+          <h3>معاينة حية على كل الأجهزة.</h3>
+          <p>جوال، تابلت، وكمبيوتر — بدون ما تحتاج تفتح أدوات مطوّرين.</p>
+        </article>
+
+        <article class="bento-card bento-d reveal" style="--d:.06s">
+          <div class="publish-art" aria-hidden="true">
+            <span class="pub-url"><svg class="icon"><use href="#i-lock"/></svg> rashfa.forma.site</span>
+            <span class="pub-btn">نشر</span>
+          </div>
+          <h3>من المعاينة… للعالم.</h3>
+          <p>اضغط نشر، واحصل على رابط جاهز تشاركه مع عملائك في ثوانٍ.</p>
+        </article>
+
+        <article class="bento-card bento-e reveal" style="--d:.12s">
+          <div class="code-art" aria-hidden="true">
+            <div class="code-top"><span></span><span></span><span></span><small>index.html</small></div>
+            <div class="code-lines">
+              <span style="--w:68%"></span><span style="--w:42%"></span><span style="--w:82%"></span><span style="--w:55%"></span>
+            </div>
+            <span class="code-export"><svg class="icon"><use href="#i-code"/></svg> تصدير ZIP</span>
+          </div>
+          <h3>الكود ملكك.</h3>
+          <p>صدّر ملفات موقعك النظيفة (HTML/CSS/JS) وانقلها لأي استضافة وقت ما تبغى.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow eyebrow-sky">كيف يعمل؟</span>
+        <h2 class="section-title">ثلاث خطوات…<br>وتكون على الإنترنت.</h2>
+        <p class="section-sub">ما فيه إعدادات ولا خطوات تقنية — فقط احكِ، شاهد، وانشر.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">01</span>
+          <div class="step-visual step-v1">
+            <div class="prompt-mock" aria-hidden="true">
+              <div class="pm-top"><span class="pm-avatar"><svg><use href="#i-mascot"/></svg></span><b>فورما</b><i class="live-dot"></i></div>
+              <p>أبغى متجر عطور فاخر باسم «عَبق»…</p>
+              <div class="pm-tags"><span>عطر شرقي</span><span>فخم</span></div>
+              <div class="pm-bottom"><span class="pm-hint">اكتب بلغتك ✦</span><span class="pm-submit">ابنِ <svg class="icon"><use href="#i-spark"/></svg></span></div>
+            </div>
+            <span class="step-sticker">فكرة واحدة تكفي</span>
+          </div>
+          <div class="step-body">
+            <h3>احكِ فكرتك</h3>
+            <p>اكتب وصفًا بسيطًا بلغتك. فورما يسألك عن التفاصيل الناقصة ويقترح عليك الأفكار.</p>
+          </div>
+        </article>
+
+        <article class="step reveal" style="--d:.08s">
+          <span class="step-num">02</span>
+          <div class="step-visual step-v2">
+            <div class="mini-site" aria-hidden="true">
+              <div class="mini-site-bar"><i></i><i></i><i></i><span>abaq.forma.site</span></div>
+              <div class="mini-site-hero">
+                <img src="/forma-studio/assets/img/perfume.webp" alt="" loading="lazy">
+                <div class="mini-site-copy">
+                  <small>مجموعة الشتاء</small>
+                  <strong>عطرك…<br>توقيعك.</strong>
+                  <span class="mini-site-btn">اكتشف</span>
+                </div>
+              </div>
+            </div>
+            <span class="edit-float">خلّ اللون أدفأ <b>تم ✨</b></span>
+            <span class="cursor-tag">أنت + فورما</span>
+          </div>
+          <div class="step-body">
+            <h3>شاهد وشكّل</h3>
+            <p>يتولّى التصميم والمحتوى والصور، وأنت تشوف النتيجة مباشرة وتطلب أي تعديل بالمحادثة.</p>
+          </div>
+        </article>
+
+        <article class="step reveal" style="--d:.16s">
+          <span class="step-num">03</span>
+          <div class="step-visual step-v3">
+            <div class="publish-mock" aria-hidden="true">
+              <span class="publish-check"><svg class="icon"><use href="#i-check"/></svg></span>
+              <b>موقعك مباشر الآن</b>
+              <span class="publish-url"><svg class="icon"><use href="#i-lock"/></svg> abaq.forma.site <svg class="icon"><use href="#i-copy"/></svg></span>
+              <div class="publish-share"><span>شارك الرابط</span><i>X</i><i>IG</i><i>WA</i></div>
+            </div>
+            <span class="confetti c1"></span><span class="confetti c2"></span><span class="confetti c3"></span><span class="confetti c4"></span>
+            <span class="step-sticker step-sticker-mint">بضغطة واحدة ✦</span>
+          </div>
+          <div class="step-body">
+            <h3>انشر وانطلق</h3>
+            <p>اضغط «نشر» واحصل على رابط جاهز، أو اربط دومينك الخاص. وكل شيء قابل للتصدير.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="center-cta reveal">
+        <a class="btn btn-primary btn-lg" href="/studio">جرّبها بنفسك الآن <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEMPLATES ============ -->
+  <section class="section templates" id="templates">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow eyebrow-sky">قوالب جاهزة</span>
+        <h2 class="section-title">ابدأ من قالب…<br>أو من ورقة بيضاء.</h2>
+        <p class="section-sub">كل قالب يتخصّص بمحتواك وألوانك خلال ثوانٍ. اختر اللي يعجبك، وخلّ فورما يكمّل.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="تصفية القوالب">
+        <button class="filter is-active" type="button" data-filter="all">الكل</button>
+        <button class="filter" type="button" data-filter="store">متاجر</button>
+        <button class="filter" type="button" data-filter="food">مطاعم ومقاهي</button>
+        <button class="filter" type="button" data-filter="clinic">أعمال وعيادات</button>
+        <button class="filter" type="button" data-filter="realestate">عقارات</button>
+        <button class="filter" type="button" data-filter="personal">أعمال شخصية</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <article class="tpl-card reveal" data-category="food" data-site="rashfa">
+          <div class="tpl-shot">
+            <div class="pv-stage" data-preview="rashfa" aria-hidden="true"></div>
+            <button class="tpl-use" type="button" data-use="rashfa">استخدم القالب <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="tpl-meta">
+            <div><h3>رَشفة</h3><p>مقهى مختص</p></div>
+            <div class="tpl-dots" aria-hidden="true"><i style="--c:#2A1A12"></i><i style="--c:#C96F4A"></i><i style="--c:#F4EADF"></i></div>
+          </div>
+        </article>
+
+        <article class="tpl-card reveal" data-category="store" data-site="abaq" style="--d:.05s">
+          <div class="tpl-shot">
+            <div class="pv-stage" data-preview="abaq" aria-hidden="true"></div>
+            <button class="tpl-use" type="button" data-use="abaq">استخدم القالب <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="tpl-meta">
+            <div><h3>عَبق</h3><p>متجر عطور</p></div>
+            <div class="tpl-dots" aria-hidden="true"><i style="--c:#171017"></i><i style="--c:#D9B36C"></i><i style="--c:#F7EEE3"></i></div>
+          </div>
+        </article>
+
+        <article class="tpl-card reveal" data-category="clinic" data-site="ibtisama" style="--d:.1s">
+          <div class="tpl-shot">
+            <div class="pv-stage" data-preview="ibtisama" aria-hidden="true"></div>
+            <button class="tpl-use" type="button" data-use="ibtisama">استخدم القالب <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="tpl-meta">
+            <div><h3>ابتسامة</h3><p>عيادة أسنان</p></div>
+            <div class="tpl-dots" aria-hidden="true"><i style="--c:#0F2A44"></i><i style="--c:#1F7AE0"></i><i style="--c:#F1F8FF"></i></div>
+          </div>
+        </article>
+
+        <article class="tpl-card reveal" data-category="food" data-site="tavola">
+          <div class="tpl-shot">
+            <div class="pv-stage" data-preview="tavola" aria-hidden="true"></div>
+            <button class="tpl-use" type="button" data-use="tavola">استخدم القالب <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="tpl-meta">
+            <div><h3>تافولا</h3><p>مطعم إيطالي</p></div>
+            <div class="tpl-dots" aria-hidden="true"><i style="--c:#22372B"></i><i style="--c:#C94A2E"></i><i style="--c:#FBF3E5"></i></div>
+          </div>
+        </article>
+
+        <article class="tpl-card reveal" data-category="personal" data-site="lina" style="--d:.05s">
+          <div class="tpl-shot">
+            <div class="pv-stage" data-preview="lina" aria-hidden="true"></div>
+            <button class="tpl-use" type="button" data-use="lina">استخدم القالب <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="tpl-meta">
+            <div><h3>لينا</h3><p>معرض أعمال</p></div>
+            <div class="tpl-dots" aria-hidden="true"><i style="--c:#5B4BFF"></i><i style="--c:#FFD447"></i><i style="--c:#F4F1FF"></i></div>
+          </div>
+        </article>
+
+        <article class="tpl-card reveal" data-category="realestate" data-site="sukna" style="--d:.1s">
+          <div class="tpl-shot">
+            <div class="pv-stage" data-preview="sukna" aria-hidden="true"></div>
+            <button class="tpl-use" type="button" data-use="sukna">استخدم القالب <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="tpl-meta">
+            <div><h3>سُكنى</h3><p>عقارات</p></div>
+            <div class="tpl-dots" aria-hidden="true"><i style="--c:#0C2236"></i><i style="--c:#C69A56"></i><i style="--c:#F4F1EA"></i></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="gallery-empty" id="galleryEmpty" hidden>ما لقينا قوالب في هذا التصنيف… جرّب تصنيفًا ثاني.</p>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="section compare" id="why">
+    <div class="compare-bg" aria-hidden="true"><span></span><span></span></div>
+    <div class="container compare-grid">
+      <div class="compare-copy reveal">
+        <span class="eyebrow eyebrow-yellow">الفرق واضح</span>
+        <h2 class="section-title">ليش تتعلّم أدوات معقدة…<br>وفورما يفهمك من أول جملة؟</h2>
+        <p class="section-sub">بدون ما تقارن مئات الأدوات، خلّنا نقارن لك بصدق.</p>
+        <a class="btn btn-white btn-lg" href="/studio">جرّب فورما مجانًا <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="compare-note"><span>✦</span> نفس النتيجة اللي تحلم فيها… بطريق أسهل بكثير.</div>
+      </div>
+
+      <div class="compare-cards reveal" style="--d:.1s">
+        <div class="cmp-card cmp-old">
+          <div class="cmp-head"><span class="cmp-icon cmp-icon-old"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></span><div><b>الطريقة القديمة</b><small>أدوات المطورين</small></div></div>
+          <ul>
+            <li><span class="x-dot">×</span> تحتاج تتعلّم البرمجة أو تنتظر مطوّر</li>
+            <li><span class="x-dot">×</span> التعديل ياخذ أيام ورسائل طويلة</li>
+            <li><span class="x-dot">×</span> إعداد استضافة ودومين معقّد</li>
+            <li><span class="x-dot">×</span> أدوات إنجليزية ما تفهم لهجتك</li>
+            <li><span class="x-dot">×</span> موقعك محبوس داخل المنصة</li>
+          </ul>
+        </div>
+
+        <span class="vs-badge" aria-hidden="true">VS</span>
+
+        <div class="cmp-card cmp-new">
+          <div class="cmp-head"><span class="cmp-icon cmp-icon-new"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>مع فورما</b><small>مساحة بناء بالمحادثة</small></div></div>
+          <ul>
+            <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span> اكتب فكرتك بجملة — وفورما يبني</li>
+            <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span> عدّل بالمحادثة وشوف النتيجة فورًا</li>
+            <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span> اضغط «نشر» واحصل على رابط جاهز</li>
+            <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span> يفهم العربي بلهجاته والإنجليزي</li>
+            <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span> كود نظيف تصدّره وقت ما تبغى</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">قالوا عن فورما</span>
+        <h2 class="section-title">أفكار صارت مواقع…<br>وأصحابها مبسوطين.</h2>
+        <p class="section-sub">تجارب من صنّاع مواقع عرب بدأوا بجملة واحدة.</p>
+      </div>
+
+      <div class="review-grid">
+        <article class="review-card review-yellow reveal">
+          <div class="review-top"><span class="stars" aria-label="5 من 5">★★★★★</span><span class="review-mark" aria-hidden="true">”</span></div>
+          <p>«كنت أحسب الموقع بياخذ مني شهر وميزانية. كتبت الفكرة قبل النوم، وصحيت على موقع كامل. وأحلى شي؟ عدّلت العنوان بنفسي بالمحادثة!»</p>
+          <div class="review-author">
+            <span class="review-avatar" style="--av:#FF7A45">ن</span>
+            <div><b>نورة العتيبي</b><small>مؤسسة مقهى رَشفة</small></div>
+            <span class="review-pill">أول موقع في 3 دقائق</span>
+          </div>
+        </article>
+
+        <article class="review-card review-lav reveal" style="--d:.07s">
+          <div class="review-top"><span class="stars" aria-label="5 من 5">★★★★★</span><span class="review-mark" aria-hidden="true">”</span></div>
+          <p>«جرّبت أدوات كثيرة وكلها تحتاجني أفهم برمجة. فورما أول أداة حسّيت إنها تشتغل معي، مو بس تنفّذ أوامر.»</p>
+          <div class="review-author">
+            <span class="review-avatar" style="--av:#5B4BFF">ع</span>
+            <div><b>عبدالله القحطاني</b><small>صاحب متجر عَبق</small></div>
+            <span class="review-pill">بدون سطر كود</span>
+          </div>
+        </article>
+
+        <article class="review-card review-mint reveal" style="--d:.14s">
+          <div class="review-top"><span class="stars" aria-label="5 من 5">★★★★★</span><span class="review-mark" aria-hidden="true">”</span></div>
+          <p>«طلبت معرض أعمالي بالعامية، وطلع أحلى من اللي كنت أحاول أعمله بنفسي. وأي تعديل؟ جملة وحدة وخلاص.»</p>
+          <div class="review-author">
+            <span class="review-avatar" style="--av:#16A374">ر</span>
+            <div><b>ريم الحربي</b><small>مصممة هوية بصرية</small></div>
+            <span class="review-pill">تعديل بجملة</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">خطط بسيطة</span>
+        <h2 class="section-title">ابدأ مجانًا…<br>وكبّر وقت ما تكبر فكرتك.</h2>
+        <p class="section-sub">بدون عقود طويلة، وبدون مفاجآت. غيّر خطتك أو ألغِ في أي وقت.</p>
+      </div>
+
+      <div class="billing-toggle reveal" role="group" aria-label="اختيار طريقة الدفع">
+        <button class="billing-btn is-active" type="button" data-billing="monthly">شهري</button>
+        <button class="billing-btn" type="button" data-billing="yearly">سنوي <span>وفّر 20%</span></button>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <div class="plan-head">
+            <h3>المبتدئ</h3>
+            <p>لكل من يبغى يجرّب ويبني أول موقع.</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-num" data-monthly="0" data-yearly="0">0</span>
+            <span class="price-cur">ر.س</span>
+            <span class="price-per">/ للأبد</span>
+          </div>
+          <p class="price-note">مجاني بالكامل، بدون بطاقة ائتمان</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> موقع واحد مباشر</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> بناء وتعديل بالمحادثة</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> رابط forma.site مجاني</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> تصدير الكود في أي وقت</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> دعم بالعربي</li>
+          </ul>
+          <a class="btn btn-ghost plan-btn" href="/studio">ابدأ مجانًا <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="plan plan-featured reveal" style="--d:.07s">
+          <span class="plan-badge">الأكثر اختيارًا ✦</span>
+          <div class="plan-head">
+            <h3>الصانع</h3>
+            <p>للمشاريع الجدّية اللي تبغى تنطلق.</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-num" data-monthly="49" data-yearly="39">49</span>
+            <span class="price-cur">ر.س</span>
+            <span class="price-per">/ شهريًا</span>
+          </div>
+          <p class="price-note" data-note-monthly="يُدفع شهريًا · إلغاء في أي وقت" data-note-yearly="يُدفع سنويًا 468 ر.س · وفّرت 120 ر.س">يُدفع شهريًا · إلغاء في أي وقت</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 5 مواقع مباشرة</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> دومين خاص بك</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> بدون شعار فورما</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> تعديلات غير محدودة بالمحادثة</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> صفحات وأقسام غير محدودة</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> دعم أولوية عبر واتساب</li>
+          </ul>
+          <a class="btn btn-sun plan-btn" href="/studio">اختر الصانع <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="plan reveal" style="--d:.14s">
+          <div class="plan-head">
+            <h3>الأعمال</h3>
+            <p>للفرق والوكالات اللي تبني لعملائها.</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-num" data-monthly="149" data-yearly="119">149</span>
+            <span class="price-cur">ر.س</span>
+            <span class="price-per">/ شهريًا</span>
+          </div>
+          <p class="price-note" data-note-monthly="يُدفع شهريًا · إلغاء في أي وقت" data-note-yearly="يُدفع سنويًا 1,428 ر.س · وفّرت 360 ر.س">يُدفع شهريًا · إلغاء في أي وقت</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 20 موقعًا مباشرًا</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 5 أعضاء في الفريق</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> قوالب مخصصة بهويتك</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> نماذج وحجوزات جاهزة</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> مدير حساب مخصص</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> فاتورة ضريبية</li>
+          </ul>
+          <a class="btn btn-ghost plan-btn" href="mailto:hello@forma.site?subject=خطة الأعمال">تواصل معنا <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+
+      <p class="pricing-note">جميع الخطط تشمل الاستضافة والنشر، وتقدر تلغي في أي وقت. الأسعار بالريال السعودي.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq">
+    <div class="container faq-grid">
+      <div class="faq-intro reveal">
+        <span class="eyebrow eyebrow-mint">أسئلة تدور في بالك</span>
+        <h2 class="section-title">كل اللي تحتاج تعرفه<br>قبل ما تبدأ.</h2>
+        <p class="section-sub">وإذا عندك سؤال ثاني، فريق فورما موجود — بني آدم يرد عليك، مو روبوت.</p>
+
+        <div class="support-card">
+          <span class="support-mascot"><svg aria-hidden="true"><use href="#i-mascot"/></svg></span>
+          <div>
+            <b>لسا محتار؟</b>
+            <p>كلمنا على واتساب، ونساعدك تختار البداية المناسبة.</p>
+            <a class="support-link" href="https://wa.me/966500000000" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              راسلنا على واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list reveal" style="--d:.08s">
+        <div class="faq-item is-open">
+          <button class="faq-q" type="button" aria-expanded="true">
+            <span>هل أحتاج خبرة في البرمجة أو التصميم؟</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="faq-a"><div><p>أبدًا. فورما صُمم لغير التقنيين أولًا. اكتب فكرتك بلغتك، وإذا احتجت مساعدة بيسألك عن التفاصيل الناقصة ويقترح عليك خيارات جاهزة.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>أقدر أعدّل موقعي بعد النشر؟</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="faq-a"><div><p>نعم، في أي وقت. اطلب التعديل بالمحادثة، عاين النتيجة، وبعدها اضغط «تحديث الموقع» عشان يشوفها الزوار.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>هل الموقع يظهر في نتائج جوجل؟</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="faq-a"><div><p>كل المواقع تُبنى بهيكل نظيف ومتوافق مع محركات البحث، مع إمكانية تحديد العنوان والوصف والصورة. وتربط دومينك الخاص من خطة الصانع.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>هل الكود ملكي؟</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="faq-a"><div><p>بالكامل. تقدر تصدّر ملفات موقعك (HTML/CSS/JS) بأي وقت وتنقلها لأي استضافة تحب — بدون ما تكون محبوسًا معنا.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>هل يفهم اللهجة السعودية؟</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="faq-a"><div><p>يفهم العربية الفصحى واللهجات الخليجية وغيرها، وكذلك الإنجليزية. اكتب بأسلوبك المعتاد وهو يكمّل — بدون ما تحتاج ترجمة أو مصطلحات تقنية.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>كم ياخذ وقت بناء الموقع؟</span>
+            <span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="faq-a"><div><p>أول نسخة تكون جاهزة عادة خلال دقيقة إلى ثلاث دقائق حسب حجم الموقع. وتشوف خطوات البناء قدامك أول بأول.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <div class="cta-bg" aria-hidden="true">
+          <span class="cta-dots"></span>
+          <span class="cta-ring"></span>
+          <span class="cta-spark s1">✦</span>
+          <span class="cta-spark s2">✦</span>
+        </div>
+        <span class="cta-chip cta-chip-a" aria-hidden="true">فكرة → موقع</span>
+        <span class="cta-chip cta-chip-b" aria-hidden="true">⏱️ أول موقع خلال دقائق</span>
+        <span class="cta-mascot" aria-hidden="true"><svg><use href="#i-mascot"/></svg></span>
+
+        <div class="cta-content">
+          <span class="eyebrow eyebrow-yellow">جاهز تبدأ؟</span>
+          <h2>عندك فكرة؟<br>خلّها تصير موقع اليوم.</h2>
+          <p>اكتب أول جملة، وفورما يتكفّل بالباقي — مجانًا وبدون بطاقة ائتمان.</p>
+
+          <form class="cta-form" id="ctaForm">
+            <input id="ctaInput" type="text" autocomplete="off" maxlength="180" placeholder="اكتب فكرتك… مثال: متجر عطور فاخر" aria-label="اكتب فكرة موقعك">
+            <button class="btn btn-sun" type="submit">ابدأ البناء <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></button>
+          </form>
+
+          <div class="cta-trust">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> بدون بطاقة ائتمان</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> كودك ملكك</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> دعم بالعربي</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="فورما">
+          <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="14" fill="#5B4BFF"/>
+            <path d="M16 31V13a2 2 0 0 1 2-2h12v6h-8v4h7v6h-7v6h-6Z" fill="#fff"/>
+            <circle cx="32" cy="32" r="4" fill="#FFD447"/>
+          </svg>
+          <span class="brand-word">forma</span>
+        </a>
+        <p>مساحة عربية لبناء المواقع والتطبيقات بالمحادثة. احكِ فكرتك، وشوفها تصير واقع — بدون كود.</p>
+        <div class="footer-social">
+          <a href="#" data-demo-link aria-label="فورما على منصة إكس"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a>
+          <a href="#" data-demo-link aria-label="فورما على إنستقرام"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="#" data-demo-link aria-label="فورما على لينكدإن"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://wa.me/966500000000" target="_blank" rel="noopener" aria-label="فورما على واتساب"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتج</h4>
+        <a href="#features">المميزات</a>
+        <a href="#templates">القوالب</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="/studio">جرّب الاستوديو</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>فورما</h4>
+        <a href="#why">عن فورما</a>
+        <a href="#reviews">تجارب العملاء</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="mailto:hello@forma.site">تواصل معنا</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>قانوني</h4>
+        <a href="#" data-demo-link>الخصوصية</a>
+        <a href="#" data-demo-link>الشروط</a>
+        <a href="#" data-demo-link>سياسة الاستخدام</a>
+        <a href="#" data-demo-link>سياسة الاسترداد</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 فورما. جميع الحقوق محفوظة.</p>
+      <p class="footer-made">صُنع بحب <span>✦</span> في الرياض</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/forma-studio/assets/js/forma-api.js"></script>
+<script src="/forma-studio/assets/js/sites.js"></script>
+<script src="/forma-studio/assets/js/app.js"></script>
+</body>
+</html>

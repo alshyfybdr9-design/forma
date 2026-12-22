@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { Agent } from "undici";
-import { AppError } from "@/lib/errors";
+import { AppError, isAppError } from "@/lib/errors";
 import { byteLength } from "@/lib/files/validate";
 import type { AIProvider, ChatTurn, EditInput, EditOutput, GenerateInput, GenerateOutput } from "./types";
 import {
@@ -16,7 +16,15 @@ import {
 const MAX_CONTEXT_CHARS = 240_000;
 const MAX_TOKENS = 32_000;
 const TIMEOUT_MS = 10 * 60 * 1000;
-const FALLBACK_MODELS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest"] as const;
+const ATTEMPT_TIMEOUT_MS = 2 * 60 * 1000;
+// Ordered by reliability. The lightweight Flash-Lite models answer quickly,
+// while the larger Flash models can stall for minutes before replying.
+const FALLBACK_MODELS = [
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
+] as const;
 
 const dispatcher = new Agent({
   headersTimeout: 10 * 60 * 1000,
@@ -174,110 +182,142 @@ export class GeminiProvider implements AIProvider {
   }
 
   private get models(): string[] {
-    const preferred = this.model === "gemini-flash-latest" ? FALLBACK_MODELS[0] : this.model;
+    const configured = this.model;
+    const preferred =
+      !configured || configured === "gemini-flash-latest"
+        ? FALLBACK_MODELS[0]
+        : configured;
     return [preferred, ...FALLBACK_MODELS.filter((model) => model !== preferred)];
   }
 
-  private async run(
-    system: string,
-    contents: GeminiContent[],
-    tool: typeof CREATE_WEBSITE_TOOL | typeof APPLY_CHANGES_TOOL,
-    name: string,
-    signal?: AbortSignal,
-  ): Promise<GeminiResponse> {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-    const onAbort = () => controller.abort();
+  /**
+   * Calls Gemini with a forced tool schema and tries each configured model in
+   * turn. A slow, overloaded, or malformed attempt falls through to the next
+   * model instead of leaving the request hanging.
+   */
+  private async structuredCall<T>(input: {
+    system: string;
+    contents: GeminiContent[];
+    tool: typeof CREATE_WEBSITE_TOOL | typeof APPLY_CHANGES_TOOL;
+    schema: z.ZodType<T>;
+    signal?: AbortSignal;
+  }): Promise<T> {
+    const { signal } = input;
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: input.system }] },
+      contents: input.contents,
+      tools: [
+        {
+          functionDeclarations: [
+            {
+              name: input.tool.name,
+              description: input.tool.description,
+              parameters: sanitizeSchema(input.tool.input_schema),
+            },
+          ],
+        },
+      ],
+      toolConfig: {
+        functionCallingConfig: {
+          mode: "ANY",
+          allowedFunctionNames: [input.tool.name],
+        },
+      },
+      generationConfig: {
+        maxOutputTokens: MAX_TOKENS,
+        temperature: 0.7,
+      },
+    });
+
+    const overall = new AbortController();
+    const overallTimer = setTimeout(() => overall.abort(), TIMEOUT_MS);
+    const onAbort = () => overall.abort();
     signal?.addEventListener("abort", onAbort, { once: true });
+    let lastError: AppError | null = null;
 
     try {
-      const payload = JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents,
-        tools: [
-          {
-            functionDeclarations: [
-              {
-                name: tool.name,
-                description: tool.description,
-                parameters: sanitizeSchema(tool.input_schema),
-              },
-            ],
-          },
-        ],
-        toolConfig: {
-          functionCallingConfig: {
-            mode: "ANY",
-            allowedFunctionNames: [name],
-          },
-        },
-        generationConfig: {
-          maxOutputTokens: MAX_TOKENS,
-          temperature: 0.7,
-        },
-      });
-
-      let lastError: AppError | null = null;
       for (const model of this.models) {
-        if (signal?.aborted) break;
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": this.apiKey,
-          },
-          body: payload,
-          signal: controller.signal,
-          // @ts-expect-error Node/undici dispatcher is not in DOM fetch types.
-          dispatcher,
-        });
-
-        const raw = (await response.json().catch(() => null)) as GeminiResponse | null;
-        if (response.ok && raw) return raw;
-
-        const message = raw?.error?.message ?? `Gemini request failed (${response.status}).`;
-        console.error("[forma] gemini error", { model, status: response.status, message });
-        lastError = new AppError(
-          "AI_FAILED",
-          response.status === 429 || response.status === 503
-            ? "The AI provider is busy right now. Wait a moment and try again."
-            : "The AI request could not be completed. Please try again.",
-          response.status === 429 ? 429 : 502,
-        );
-      }
-      throw lastError ?? new AppError("AI_FAILED", "The AI request could not be completed. Please try again.", 502);
-    } catch (error) {
-      if (signal?.aborted || (error instanceof DOMException && error.name === "AbortError")) {
-        // Distinguish user abort from our timeout: user signal takes precedence.
         if (signal?.aborted) {
           throw new AppError("ABORTED", "The request was stopped.", 499);
         }
-        throw new AppError("AI_FAILED", "The AI request took too long. Please try again.", 502);
+        if (overall.signal.aborted) break;
+
+        const attempt = new AbortController();
+        const attemptTimer = setTimeout(() => attempt.abort(), ATTEMPT_TIMEOUT_MS);
+        const onOverallAbort = () => attempt.abort();
+        overall.signal.addEventListener("abort", onOverallAbort, { once: true });
+
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": this.apiKey,
+            },
+            body: payload,
+            signal: attempt.signal,
+            // @ts-expect-error Node/undici dispatcher is not in DOM fetch types.
+            dispatcher,
+          });
+
+          const raw = (await response.json().catch(() => null)) as GeminiResponse | null;
+          if (!response.ok || !raw) {
+            const message = raw?.error?.message ?? `Gemini request failed (${response.status}).`;
+            console.error("[forma] gemini error", { model, status: response.status, message });
+            lastError = new AppError(
+              "AI_FAILED",
+              response.status === 429 || response.status === 503
+                ? "The AI provider is busy right now. Wait a moment and try again."
+                : "The AI request could not be completed. Please try again.",
+              response.status === 429 ? 429 : 502,
+            );
+            continue;
+          }
+
+          try {
+            return parseToolInput(raw, input.tool.name, input.schema);
+          } catch (error) {
+            if (!isAppError(error)) throw error;
+            console.error("[forma] gemini invalid output", { model, code: error.code });
+            lastError = error;
+          }
+        } catch (error) {
+          if (signal?.aborted) {
+            throw new AppError("ABORTED", "The request was stopped.", 499);
+          }
+          if (error instanceof AppError) throw error;
+          if (overall.signal.aborted) {
+            lastError = new AppError("AI_FAILED", "The AI request took too long. Please try again.", 502);
+            break;
+          }
+          console.error("[forma] gemini attempt failed", {
+            model,
+            error: error instanceof Error ? error.message : String(error),
+          });
+          lastError = new AppError("AI_FAILED", "The AI request could not be completed. Please try again.", 502);
+        } finally {
+          clearTimeout(attemptTimer);
+          overall.signal.removeEventListener("abort", onOverallAbort);
+        }
       }
-      if (error instanceof AppError) throw error;
-      console.error("[forma] gemini request failed", error);
-      throw new AppError(
-        "AI_FAILED",
-        "The AI request could not be completed. Please try again.",
-        502,
-      );
+
+      throw lastError ?? new AppError("AI_FAILED", "The AI request could not be completed. Please try again.", 502);
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(overallTimer);
       signal?.removeEventListener("abort", onAbort);
     }
   }
 
   async generate(input: GenerateInput): Promise<GenerateOutput> {
     const contents = toContents(input.messages);
-    const response = await this.run(
-      `${GENERATION_SYSTEM_PROMPT}\n\n${languageInstruction(input.locale)}`,
+    const result = await this.structuredCall({
+      system: `${GENERATION_SYSTEM_PROMPT}\n\n${languageInstruction(input.locale)}`,
       contents,
-      CREATE_WEBSITE_TOOL,
-      CREATE_WEBSITE_TOOL.name,
-      input.signal,
-    );
-    const result = parseToolInput(response, CREATE_WEBSITE_TOOL.name, generateSchema);
+      tool: CREATE_WEBSITE_TOOL,
+      schema: generateSchema,
+      signal: input.signal,
+    });
     return {
       name: result.name?.trim() || undefined,
       summary: result.summary.trim(),
@@ -316,14 +356,13 @@ export class GeminiProvider implements AIProvider {
       },
     ];
 
-    const response = await this.run(
-      `${EDIT_SYSTEM_PROMPT}\n\n${languageInstruction(input.locale)}`,
-      withContext,
-      APPLY_CHANGES_TOOL,
-      APPLY_CHANGES_TOOL.name,
-      input.signal,
-    );
-    const result = parseToolInput(response, APPLY_CHANGES_TOOL.name, editSchema);
+    const result = await this.structuredCall({
+      system: `${EDIT_SYSTEM_PROMPT}\n\n${languageInstruction(input.locale)}`,
+      contents: withContext,
+      tool: APPLY_CHANGES_TOOL,
+      schema: editSchema,
+      signal: input.signal,
+    });
     return {
       summary: result.summary.trim(),
       upserts: result.upserts,

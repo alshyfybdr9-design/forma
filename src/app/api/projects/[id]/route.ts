@@ -4,11 +4,44 @@ import {
   deleteProject,
   updateProjectDetails,
 } from "@/lib/projects/service";
-import { assertProjectId } from "@/lib/projects/repository";
+import { assertProjectId, loadProjectBundle } from "@/lib/projects/repository";
 import { AppError } from "@/lib/errors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  try {
+    const { supabase, user } = await requireApiUser();
+    const { id } = await params;
+    const bundle = await loadProjectBundle(supabase, assertProjectId(id), user.id);
+    return json({
+      project: bundle.project,
+      publication: bundle.publication,
+      versions: bundle.versions.map((version) => ({
+        id: version.id,
+        versionNumber: version.version_number,
+        label: version.label,
+        summary: version.summary,
+        createdAt: version.created_at,
+      })),
+      hasFiles: Object.keys(bundle.files).length > 0,
+      messages: bundle.messages
+        .filter((message) => message.role === "user" || message.role === "assistant")
+        .map((message) => ({
+          id: message.id,
+          role: message.role,
+          content: message.content,
+          createdAt: message.created_at,
+        })),
+    });
+  } catch (error) {
+    return apiError(error);
+  }
+}
 
 export async function PATCH(
   request: Request,
