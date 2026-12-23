@@ -8,6 +8,7 @@ import {
   composeOnboardingPrompt,
   deriveOnboardingProjectName,
   describeOnboarding,
+  formatOnboardingUserMessage,
   onboardingSchema,
   type OnboardingInput,
 } from "@/lib/onboarding";
@@ -63,6 +64,7 @@ export async function createProject(input: {
   let prompt: string;
   let defaultName: string;
   let description: string;
+  let messageContent: string;
   let onboardingMetadata: Record<string, unknown> | null = null;
 
   if (input.onboarding !== undefined) {
@@ -84,11 +86,18 @@ export async function createProject(input: {
     prompt = composeOnboardingPrompt(onboarding);
     defaultName = deriveOnboardingProjectName(onboarding);
     description = describeOnboarding(onboarding);
-    onboardingMetadata = onboarding as unknown as Record<string, unknown>;
+    messageContent = formatOnboardingUserMessage(onboarding);
+    onboardingMetadata = {
+      kind: "onboarding",
+      useBrand: input.useBrand !== false,
+      onboarding,
+      prompt,
+    };
   } else {
     prompt = (input.prompt ?? "").trim();
     defaultName = deriveProjectName(prompt);
     description = prompt.slice(0, 500);
+    messageContent = prompt;
   }
 
   if (prompt.length < 8 || prompt.length > 2000) {
@@ -121,14 +130,11 @@ export async function createProject(input: {
     await insertMessage(input.supabase, {
       conversationId: conversation.id,
       role: "user",
-      content: prompt,
-      metadata: onboardingMetadata
-        ? {
-            kind: "onboarding",
-            useBrand: input.useBrand !== false,
-            onboarding: onboardingMetadata,
-          }
-        : { kind: "initial", useBrand: input.useBrand !== false },
+      content: messageContent,
+      metadata: onboardingMetadata ?? {
+        kind: "initial",
+        useBrand: input.useBrand !== false,
+      },
     });
   }
 

@@ -220,6 +220,20 @@ export function deriveOnboardingProjectName(answers: OnboardingAnswers): string 
   return BUSINESS_TYPE_PROJECT_NAMES[answers.businessType].slice(0, 80);
 }
 
+/**
+ * Friendly first chat message shown to the owner inside the studio. The
+ * technical generation prompt lives separately in message metadata.prompt.
+ */
+export function formatOnboardingUserMessage(answers: OnboardingAnswers): string {
+  const parts = [`أريد موقعًا لنشاط «${getBusinessTypeLabel(answers)}»`];
+  parts.push(`الهدف: ${getGoalLabel(answers)}`);
+  const name = answers.businessName.trim();
+  if (name) parts.push(`اسم النشاط: «${name}»`);
+  const details = answers.details.replace(/\s+/g, " ").trim();
+  if (details) parts.push(`تفاصيل إضافية: ${details}`);
+  return parts.join(" — ").slice(0, 800);
+}
+
 export function describeOnboarding(answers: OnboardingAnswers): string {
   const parts = [
     getBusinessTypeLabel(answers),

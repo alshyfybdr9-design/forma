@@ -25,6 +25,25 @@ export function getGeminiModel(): string {
     : configured;
 }
 
+const DEFAULT_TRANSCRIBE_MODELS = [
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3.5-flash",
+] as const;
+
+/**
+ * Ordered models for voice-note transcription. Fast flash-lite models come
+ * first so a short note usually finishes in a few seconds; override the first
+ * model with GEMINI_TRANSCRIBE_MODEL without touching code.
+ */
+export function getTranscribeModels(): string[] {
+  const preferred = clean(process.env.GEMINI_TRANSCRIBE_MODEL);
+  const models = preferred
+    ? [preferred, ...DEFAULT_TRANSCRIBE_MODELS]
+    : [...DEFAULT_TRANSCRIBE_MODELS];
+  return [...new Set(models)];
+}
+
 export function getSupabaseConfig(): SupabaseConfig | null {
   const url = clean(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const anonKey = clean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);

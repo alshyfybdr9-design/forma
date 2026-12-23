@@ -5,6 +5,7 @@ import {
   composeOnboardingPrompt,
   deriveOnboardingProjectName,
   describeOnboarding,
+  formatOnboardingUserMessage,
   getBusinessTypeLabel,
   getGoalLabel,
   isOnboardingPhoneValid,
@@ -223,6 +224,23 @@ describe("project name and description helpers", () => {
         }),
       ),
     ).toBe("قاعة أفراح");
+  });
+
+  it("builds a friendly studio chat message without the hidden generation prompt", () => {
+    const message = formatOnboardingUserMessage(
+      parse({
+        businessType: "cafe",
+        goal: "call",
+        businessName: "مقهى رشفة",
+        details: "قهوة مختصة\nوجلسات خارجية",
+      }),
+    );
+    expect(message).toContain("مقهى أو كافيه");
+    expect(message).toContain("اسم النشاط: «مقهى رشفة»");
+    expect(message).toContain("قهوة مختصة وجلسات خارجية");
+    expect(message).not.toContain("IBM Plex Sans Arabic");
+    expect(message).not.toContain("tel:");
+    expect(message.length).toBeLessThanOrEqual(800);
   });
 
   it("builds a short Arabic description", () => {

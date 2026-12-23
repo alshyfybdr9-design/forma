@@ -89,6 +89,9 @@ function voiceErrorMessage(error: unknown): string {
         return "تعذّر قراءة التسجيل. جرّب تسجيلًا جديدًا أو ارفع ملفًا ثانيًا.";
       case "UNAUTHENTICATED":
         return "انتهت جلستك. حدّث الصفحة وسجّل الدخول مرة ثانية.";
+      case "INTERNAL_ERROR":
+      case "GATEWAY_TIMEOUT":
+        return "ما قدرنا نخلّص تفريغ التسجيل بسرعة. جرّب تسجيلًا أقصر أو اكتب التفاصيل بنفسك.";
       default:
         return "تعذّر تفريغ التسجيل. جرّب مرة ثانية أو اكتب التفاصيل بنفسك.";
     }

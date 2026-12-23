@@ -2,18 +2,12 @@ import "server-only";
 
 import { Agent } from "undici";
 import { AppError } from "@/lib/errors";
+import { getTranscribeModels } from "@/lib/env";
 import { extractTranscriptText } from "@/lib/voice";
 
-const OVERALL_TIMEOUT_MS = 75_000;
-const ATTEMPT_TIMEOUT_MS = 40_000;
-
-// Fallback models are only tried when the configured model fails or times out.
-const FALLBACK_MODELS = [
-  "gemini-3.1-flash-lite",
-  "gemini-flash-lite-latest",
-  "gemini-3.5-flash",
-  "gemini-3.8-flash",
-] as const;
+// Keep transcription well inside hosting function timeouts (~30s gateway).
+const OVERALL_TIMEOUT_MS = 50_000;
+const ATTEMPT_TIMEOUT_MS = 20_000;
 
 const TRANSCRIBE_PROMPT = `You are a precise Arabic speech-to-text assistant.
 Transcribe the audio exactly as spoken in Arabic, preserving the speaker's dialect and wording. Do not summarize, answer, explain, translate, or add commentary. Return only the spoken text with natural Arabic punctuation and no markdown. If the audio has no clear speech, return an empty string.`;
@@ -31,14 +25,8 @@ type GeminiResponse = {
   error?: { message?: string };
 };
 
-function candidateModels(configured: string): string[] {
-  const preferred = configured.trim() || "gemini-3.8-flash";
-  return [preferred, ...FALLBACK_MODELS.filter((model) => model !== preferred)];
-}
-
 export async function transcribeAudio(input: {
   apiKey: string;
-  model: string;
   mimeType: string;
   data: string;
   signal?: AbortSignal;
@@ -69,7 +57,7 @@ export async function transcribeAudio(input: {
   let lastError: AppError | null = null;
 
   try {
-    for (const model of candidateModels(input.model)) {
+    for (const model of getTranscribeModels()) {
       if (input.signal?.aborted) {
         throw new AppError("ABORTED", "The request was stopped.", 499);
       }

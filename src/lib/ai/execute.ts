@@ -48,6 +48,18 @@ export type RunOperationInput = {
 
 const STALE_LOCK_MS = 12 * 60 * 1000;
 
+/**
+ * Onboarding messages keep the owner-facing summary in content and the
+ * server-composed generation prompt in metadata.prompt. Legacy and regular
+ * chat messages use content directly.
+ */
+function messagePrompt(message: Pick<MessageRow, "content" | "metadata"> | undefined): string {
+  if (!message) return "";
+  const meta = (message.metadata ?? {}) as Record<string, unknown>;
+  const stored = meta.prompt;
+  return typeof stored === "string" && stored.trim() ? stored.trim() : message.content;
+}
+
 function toChatTurns(messages: MessageRow[]): ChatTurn[] {
   return messages
     .filter((message) => message.role === "user" || message.role === "assistant")
@@ -65,7 +77,7 @@ function toChatTurns(messages: MessageRow[]): ChatTurn[] {
         .map((img) => ({ mimeType: img.mimeType, data: img.data, label: img.label }));
       return {
         role: message.role as ChatTurn["role"],
-        content: message.content,
+        content: messagePrompt(message),
         ...(images.length > 0 ? { images } : {}),
       };
     });
@@ -183,7 +195,7 @@ export async function runProjectOperation(input: RunOperationInput): Promise<voi
   let prompt = requestedPrompt;
   if (!prompt) {
     const lastUser = [...before].reverse().find((message) => message.role === "user");
-    prompt = lastUser?.content;
+    prompt = messagePrompt(lastUser);
   }
   if (!prompt) {
     throw new AppError("INVALID_INPUT", "Write a request first.", 400);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getTranscribeModels } from "@/lib/env";
 import { AppError } from "@/lib/errors";
 import {
   ALLOWED_AUDIO_MIME_TYPES,
@@ -21,6 +22,35 @@ function catchAppError(fn: () => unknown): AppError {
   }
   throw new Error("Expected function to throw an AppError.");
 }
+
+describe("getTranscribeModels", () => {
+  it("prefers fast flash-lite models for voice notes", () => {
+    const previous = process.env.GEMINI_TRANSCRIBE_MODEL;
+    delete process.env.GEMINI_TRANSCRIBE_MODEL;
+    try {
+      const models = getTranscribeModels();
+      expect(models[0]).toBe("gemini-3.1-flash-lite");
+      expect(models).not.toContain("gemini-3.8-flash");
+      expect(new Set(models).size).toBe(models.length);
+    } finally {
+      if (previous === undefined) delete process.env.GEMINI_TRANSCRIBE_MODEL;
+      else process.env.GEMINI_TRANSCRIBE_MODEL = previous;
+    }
+  });
+
+  it("lets GEMINI_TRANSCRIBE_MODEL override the first choice", () => {
+    const previous = process.env.GEMINI_TRANSCRIBE_MODEL;
+    process.env.GEMINI_TRANSCRIBE_MODEL = "gemini-custom-transcribe";
+    try {
+      const models = getTranscribeModels();
+      expect(models[0]).toBe("gemini-custom-transcribe");
+      expect(models).toContain("gemini-3.1-flash-lite");
+    } finally {
+      if (previous === undefined) delete process.env.GEMINI_TRANSCRIBE_MODEL;
+      else process.env.GEMINI_TRANSCRIBE_MODEL = previous;
+    }
+  });
+});
 
 describe("normalizeAudioMimeType", () => {
   it("accepts supported types regardless of case or parameters", () => {

@@ -23,7 +23,6 @@ export async function POST(request: Request) {
     const config = requireGeminiConfig();
     const text = await transcribeAudio({
       apiKey: config.apiKey,
-      model: config.model,
       mimeType: audio.mimeType,
       data: audio.data,
       signal: request.signal,
