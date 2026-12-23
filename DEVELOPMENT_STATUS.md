@@ -428,3 +428,55 @@ No credentials were invented, no paid services were created, and nothing was dep
 - Netlify still has `GEMINI_MODEL=gemini-flash-latest` pinned in its environment, which cannot be edited from this workspace. `getGeminiModel()` in `env.ts` therefore maps both an empty value and the legacy `gemini-flash-latest` alias to `gemini-3.8-flash`; any other explicit `GEMINI_MODEL` value is still respected. Both `getGeminiConfig()` and `getConfigurationStatus()` use this helper so the runtime and `/api/setup/status` agree.
 - The fallback chain (`gemini-3.1-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash`) remains in `gemini.ts` as a safety net if `gemini-3.8-flash` is slow or unavailable.
 - `npm run typecheck`, `npm run lint` (0 errors), `npm test` (46/46), and `npm run build` pass.
+
+---
+
+## 14. Phase 1: guided Arabic onboarding, voice note, and one-click publishing (2026-12-23)
+
+### 14.1 What was built
+
+- **Guided start flow at `/start` (auth-gated):** unauthenticated visitors are redirected to `/login?next=%2Fstart`; `/start` is also protected in `src/proxy.ts`. After login, one clear step per screen in Arabic RTL, mobile-first:
+  1. **نوع النشاط** — 8 tappable business types (including “شيء ثاني” with a short custom label).
+  2. **هدف الزوار** — 7 tappable goals. Goals that need a phone number (call / WhatsApp) reveal an optional phone field; phone input is normalized and validated.
+  3. **تفاصيل إضافية (اختياري)** — free text plus an optional voice note. The recorder uses `MediaRecorder` (about 60 s max) with an upload fallback, shows “جاري التسجيل / جاري التفريغ” states, appends the transcript to the details text, and gives a simple Arabic message if the mic is denied, unsupported, or times out. The owner can always edit the text or skip.
+  4. **تأكيد الملخص** — editable summary (business type, goal, business name, phone, details) with “تعديل” links that jump back to the matching step and return. Submitting creates the project and streams generation progress in Arabic.
+- **Shared onboarding model** (`src/lib/onboarding.ts`): zod schema, option lists/labels, `normalizePhone`, `composeOnboardingPrompt`, `deriveOnboardingProjectName`, `describeOnboarding`, and `formatOnboardingUserMessage`.
+- **Server-side prompt composition:** `POST /api/projects` accepts either `{ onboarding }` (new path) or legacy `{ prompt }` (landing hero free text, unchanged). The onboarding path composes the technical generation prompt on the server; it is never sent from or shown to the client.
+- **Storage without schema changes:** the user message keeps a short friendly Arabic summary in `messages.content` (what the owner sees in studio chat) and stores `{ kind: "onboarding", useBrand, onboarding, prompt }` in `messages.metadata`. `src/lib/ai/execute.ts` reads `metadata.prompt` when present for generation and later chat turns, so studio edits still see the full brief while the visible chat stays readable. Legacy messages still use `content`.
+- **Voice transcription API** (`POST /api/voice/transcribe`): authenticated, rate-limited (`voice:<userId>`, 15 per 10 minutes), validates MIME allowlist and size/base64 (`src/lib/voice.ts`), then calls Gemini with `inlineData` (`src/lib/ai/transcribe.ts`).
+- **Fast transcription model order:** `gemini-3.8-flash` was too slow for short voice notes (live 504 after ~32 s). Transcription now uses its own ordered list in `src/lib/env.ts` (`getTranscribeModels`): `gemini-3.1-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash`, with optional `GEMINI_TRANSCRIBE_MODEL` override; per-attempt timeout 20 s, overall 50 s so the route finishes inside hosting/gateway limits. Main site generation still uses `gemini-3.8-flash` via `getGeminiModel()`.
+- **Landing and studio:** `/` keeps its hero free-text prompt and `/studio` prototype behavior; primary CTAs now open `/start` and header auth links open `/login`. Studio publish success now shows the real published URL as a clickable link, a copy-link button (with `execCommand` fallback), a WhatsApp share button (`wa.me`), and updated Arabic copy.
+- **No changes** to `forma-project.zip` or the root `forma-studio/` prototype. The pre-existing untracked `src/components/library/` and `src/lib/library/` directories were left untouched and excluded from commits and the refresh zip.
+
+### 14.2 Commits and deployment
+
+- `1a039eb` — “Add guided Arabic onboarding with voice input and one-click publishing” (feature).
+- `a6c2b33` — “Keep voice notes fast and show a friendly onboarding chat message” (transcription model order/timeouts, friendly studio chat message separated from hidden prompt, tests).
+- Both pushed to `origin/main`; Netlify deployed the live site at `https://forma.busna1.com`. `/api/setup/status` reports `model: gemini-3.8-flash`, `provider: gemini`, `database: ready`.
+
+### 14.3 Verification
+
+- Local: `npm run typecheck`, `npm run lint` (0 errors, 17 warnings), `npm test` (70/70), `npm run build` all pass. `node --check` passes for the prototype scripts.
+- Live headless Chrome (CDP) mobile-viewport (390×844) E2E against `https://forma.busna1.com` with a temporary Supabase user (created with the admin API and deleted afterwards):
+  - Logged-out guards: `/start` → 307 `/login?next=%2Fstart`, `/studio` → 307 `/login?next=%2Fstudio`, `/api/voice/transcribe` and `/api/projects` → 401. Landing `/` has 8 `/start` links, hero dock, and hero prompt.
+  - Login lands on `/start`; step 1 shows 8 options; step 2 shows 7 options; selecting “يتصلون فيني” reveals the phone field; step 3 shows recorder + upload controls. No horizontal overflow on any step at 390 px.
+  - Voice: recording via fake mic stops, transcribes in ~5–6 s, and appends the transcript to the details field; WAV upload fallback also appends a transcript. Direct `POST /api/voice/transcribe` with the test WAV returns 200 in ~5.4 s; unsupported MIME returns 415 `UNSUPPORTED_AUDIO`.
+  - Review screen shows the edited choices/phone/details; jumping back to business type and saving returns to review with the selection preserved. Added business name `مقهى رشفة الاختباري`, generated in ~52.9 s, and redirected to `/studio?project=<id>`.
+  - Studio loaded the project name, “مسودة” badge, and sandboxed preview iframe. Studio chat displayed the friendly message (business type, goal, name, details) and did not expose the hidden prompt. Preview HTML contained the exact `tel:966501234567` link and the business name, with no AI/tool mentions.
+  - Publish showed the canonical `https://forma.busna1.com/s/<slug>` link, a `wa.me` share link containing the URL, and the updated note. The copy button showed “تم نسخ الرابط ✨” and changed its label to “تم النسخ ✓” (the test harness could not read the headless clipboard back due to a browser permission restriction, which is a harness limitation, not an app failure).
+  - Database: project `published`, publication row with slug/version, first user message `metadata.kind = "onboarding"` with answers, friendly `content`, and `metadata.prompt` containing the composed brief (`tel:966501234567`, business name).
+  - Public site returned 200 with `tel:966501234567` and the name; mobile render showed the correct title, heading, tel links, and zero horizontal overflow.
+  - Browser console: 0 errors. Cleanup: temporary user deleted (HTTP 200), projects/publications remaining 0, published URL returns 404.
+
+### 14.4 How to test from a phone
+
+1. Open `https://forma.busna1.com` on a phone and tap the main start button (or open `/start` directly). If you are not logged in, sign in or create an account and you will be returned to `/start`.
+2. Tap your business type, then your visitor goal. For “يتصلون فيني” / “يراسلونك واتساب”, enter your phone number (optional for testing).
+3. On the optional details step, tap “سجّل رسالة صوتية”, describe your business in Arabic, then tap stop and wait for the text to appear (or upload an audio file / type details). You can edit the text or skip.
+4. Review the summary; tap “تعديل” to adjust any answer, set the business name, then tap “ابنِ موقعي الآن”. Wait about 30–60 seconds for the Arabic progress steps.
+5. In the studio, check the live preview and chat. Tap publish, open the published `https://forma.busna1.com/s/...` link on your phone, copy it, or send it via WhatsApp.
+
+### 14.5 Phase 1 boundary
+
+- Included: login-gated guided onboarding, tappable answers, optional voice note, editable summary, server-side prompt composition + generation, studio preview, and one-click publishing to a Forma subdomain.
+- Not in Phase 1 (planned next): point-and-say, Fix-it, pre-publish checks, section-library refactor, plan limits/cost tracking, admin model-switch UI, and custom domains.
